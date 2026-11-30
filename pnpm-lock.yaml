@@ -277,8 +277,8 @@ importers:
         specifier: 3.1178.0
         version: 3.1178.0
       '@mediabunny/server':
-        specifier: 1.66.4
-        version: 1.66.4(mediabunny@1.66.4)
+        specifier: 1.66.5
+        version: 1.66.5(mediabunny@1.66.4)
       '@smithy/util-stream':
         specifier: 4.8.2
         version: 4.8.2
@@ -1532,13 +1532,13 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
-  '@mediabunny/prores@1.66.4':
-    resolution: {integrity: sha512-XpIQV9gDiHkK91RfyaBgp3BQtju1dQJLZ9IyeGFLmaxLE/GLHncWoYeLettI4Ugf2YNSw4ZTD98KT24Y0oaU4A==}
+  '@mediabunny/prores@1.66.5':
+    resolution: {integrity: sha512-uOctEx7htzrc8SY/9vmOfCBn7vejiKivqDvZ6bYduIu7oHBKXeKHKY7clyFl0j+LmbUIuKmNBv3Iqlmeow9G+Q==}
     peerDependencies:
       mediabunny: ^1.49.0
 
-  '@mediabunny/server@1.66.4':
-    resolution: {integrity: sha512-JZyooBxhHfzpIoPolb4fURIcMSLVwLmt10BUdm56fH3Wcdkh9n2Fe/PzaSUFzoBVoGjwOX6AMMibbVyeGHWymw==}
+  '@mediabunny/server@1.66.5':
+    resolution: {integrity: sha512-VzNq1sRsaHxgY74d86FOzDOjkYiDinl8eCjbqd+OFkCDLXiy2QfKBqSZmVZ/J2ZdWK9W7kYjMqdlabTrWWY3hg==}
     peerDependencies:
       mediabunny: ^1.45.0
 
@@ -5825,14 +5825,14 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@mediabunny/prores@1.66.4(mediabunny@1.66.4)':
+  '@mediabunny/prores@1.66.5(mediabunny@1.66.4)':
     dependencies:
       mediabunny: 1.66.4
       turbores: 1.2.6
 
-  '@mediabunny/server@1.66.4(mediabunny@1.66.4)':
+  '@mediabunny/server@1.66.5(mediabunny@1.66.4)':
     dependencies:
-      '@mediabunny/prores': 1.66.4(mediabunny@1.66.4)
+      '@mediabunny/prores': 1.66.5(mediabunny@1.66.4)
       mediabunny: 1.66.4
       node-av: 6.2.0
     transitivePeerDependencies:
