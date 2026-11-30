@@ -193,7 +193,7 @@
   "devDependencies": {
     "@adonis-agora/media-dashboard": "workspace:*",
     "@adonis-agora/media-react": "workspace:*",
-    "@adonisjs/assembler": "8.6.0",
+    "@adonisjs/assembler": "8.6.1",
     "@adonisjs/core": "7.7.0",
     "@adonisjs/drive": "4.0.0",
     "@adonisjs/lucid": "22.5.0",

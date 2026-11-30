@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@adonis-agora/authkit-client": "1.1.1",
-    "@adonisjs/assembler": "8.6.0",
+    "@adonisjs/assembler": "8.6.1",
     "@adonisjs/auth": "10.1.1",
     "@adonisjs/bouncer": "4.0.1",
     "@arethetypeswrong/cli": "0.18.5",
