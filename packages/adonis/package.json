@@ -194,7 +194,7 @@
     "@adonis-agora/media-dashboard": "workspace:*",
     "@adonis-agora/media-react": "workspace:*",
     "@adonisjs/assembler": "8.6.1",
-    "@adonisjs/core": "7.7.0",
+    "@adonisjs/core": "7.7.1",
     "@adonisjs/drive": "4.0.0",
     "@adonisjs/lucid": "22.5.0",
     "@aws-sdk/client-s3": "3.1178.0",
