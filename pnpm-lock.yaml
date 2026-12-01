@@ -187,16 +187,16 @@ importers:
     devDependencies:
       '@adonis-agora/authkit-client':
         specifier: 1.1.1
-        version: 1.1.1(7cb43eb474c34c75cafbc6621688438c)
+        version: 1.1.1(98063954758d80e0906b9949b567ce56)
       '@adonisjs/assembler':
         specifier: 8.6.1
         version: 8.6.1(typescript@7.0.2)
       '@adonisjs/auth':
         specifier: 10.1.1
-        version: 10.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))
+        version: 10.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))
       '@adonisjs/bouncer':
         specifier: 4.0.1
-        version: 4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))
+        version: 4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))
       '@arethetypeswrong/cli':
         specifier: 0.18.5
         version: 0.18.5
@@ -241,19 +241,19 @@ importers:
     dependencies:
       '@adonis-agora/authkit-client':
         specifier: '>=0.18.0 <2.0.0'
-        version: 1.1.1(7cb43eb474c34c75cafbc6621688438c)
+        version: 1.1.1(98063954758d80e0906b9949b567ce56)
       '@adonis-agora/authkit-server':
         specifier: '>=0.60.0 <2.0.0'
-        version: 0.90.2(3f3425d28a1596c1ec8a08a4fc074627)
+        version: 0.90.2(761748f145886baa58a9b18fba73ff68)
       '@adonis-agora/authz':
         specifier: '>=0.16.0 <2.0.0'
-        version: 0.20.2(@adonisjs/bouncer@4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
+        version: 0.20.2(@adonisjs/bouncer@4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
       '@adonis-agora/filter':
         specifier: ^1.0.0
-        version: 1.0.0(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
+        version: 1.0.0(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
       '@adonis-agora/telescope':
         specifier: '>=0.4.0 <2.0.0'
-        version: 0.27.1(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1178.0)(hyparquet-writer@0.18.1)(hyparquet@1.33.2)
+        version: 0.27.1(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1178.0)(hyparquet-writer@0.18.1)(hyparquet@1.33.2)
     devDependencies:
       '@adonis-agora/media-dashboard':
         specifier: workspace:*
@@ -265,14 +265,14 @@ importers:
         specifier: 8.6.1
         version: 8.6.1(typescript@7.0.2)
       '@adonisjs/core':
-        specifier: 7.7.0
-        version: 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+        specifier: 7.7.1
+        version: 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
       '@adonisjs/drive':
         specifier: 4.0.0
-        version: 4.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1178.0)
+        version: 4.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1178.0)
       '@adonisjs/lucid':
         specifier: 22.5.0
-        version: 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
+        version: 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
       '@aws-sdk/client-s3':
         specifier: 3.1178.0
         version: 3.1178.0
@@ -693,8 +693,8 @@ packages:
     resolution: {integrity: sha512-YVDRL8xHCtM6iMnAefOBaz6iXVpojwBPDQWPKxnVSucycYeNGrGitJiLy+cGaeAU7Gjm8al9SJRJt3rRPr5PKg==}
     engines: {node: '>=24.0.0'}
 
-  '@adonisjs/core@7.7.0':
-    resolution: {integrity: sha512-QlN8trMRvatDFIZNvUAVrG59utouX4dSYVB2RkX4vfyKcu5ozwwooKtIulGptoXRFu1ZWw4mfIgjs7xc/OvU6A==}
+  '@adonisjs/core@7.7.1':
+    resolution: {integrity: sha512-+Jo+IAVE0SJdLVPAofoMWBEhgdps1+Vysatti0vJXdYhsWdtoONsNVYsu9AvV36b6XerNkAfnlVHW8fnx+/xrA==}
     engines: {node: '>=24.0.0'}
     hasBin: true
     peerDependencies:
@@ -3339,8 +3339,9 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  he@1.2.0:
-    resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
+  he@2.0.0:
+    resolution: {integrity: sha512-0jE+JPv08nhXWmI1dULybzqNt34RbkH6Ul6V4cmDONpjYx1SfyObKF38FJLaJ1K7WWD93LWL9lewzk4E1Ria4A==}
+    engines: {node: '>=22'}
     hasBin: true
 
   highlight.js@10.7.3:
@@ -4305,6 +4306,10 @@ packages:
     resolution: {integrity: sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ==}
     engines: {node: '>=20'}
 
+  string-width@9.0.0:
+    resolution: {integrity: sha512-2MOboAIRIszVGZVPA2Zqwj0ujd0o+xAZ5y2ft4OcD4kuVQ4phZxq0Sv7YTY8yaDA2CSMXch1EWTkJw+tTJZTzA==}
+    engines: {node: '>=22'}
+
   string_decoder@1.1.1:
     resolution: {integrity: sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg==}
 
@@ -4806,27 +4811,27 @@ packages:
 
 snapshots:
 
-  '@adonis-agora/authkit-client@1.1.1(7cb43eb474c34c75cafbc6621688438c)':
+  '@adonis-agora/authkit-client@1.1.1(98063954758d80e0906b9949b567ce56)':
     dependencies:
       '@adonis-agora/authkit-core': 1.0.1
-      '@adonisjs/auth': 10.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
-      '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
+      '@adonisjs/auth': 10.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
       jose: 6.2.18
     optionalDependencies:
-      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
 
   '@adonis-agora/authkit-core@0.10.1': {}
 
   '@adonis-agora/authkit-core@1.0.1': {}
 
-  '@adonis-agora/authkit-server@0.90.2(3f3425d28a1596c1ec8a08a4fc074627)':
+  '@adonis-agora/authkit-server@0.90.2(761748f145886baa58a9b18fba73ff68)':
     dependencies:
       '@adonis-agora/authkit-core': 0.10.1
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
-      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
-      '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
-      '@adonisjs/shield': 9.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
+      '@adonisjs/shield': 9.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))
       '@simplewebauthn/browser': 14.0.0
       '@simplewebauthn/server': 14.1.0
       '@vinejs/vine': 4.4.0
@@ -4837,32 +4842,32 @@ snapshots:
       otplib: 13.5.0
       qrcode: 1.5.4
     optionalDependencies:
-      '@adonis-agora/telescope': 0.27.1(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1178.0)(hyparquet-writer@0.18.1)(hyparquet@1.33.2)
-      '@adonisjs/auth': 10.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))
-      '@adonisjs/drive': 4.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1178.0)
+      '@adonis-agora/telescope': 0.27.1(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1178.0)(hyparquet-writer@0.18.1)(hyparquet@1.33.2)
+      '@adonisjs/auth': 10.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))
+      '@adonisjs/drive': 4.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1178.0)
     transitivePeerDependencies:
       - supports-color
 
-  '@adonis-agora/authz@0.20.2(@adonisjs/bouncer@4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))':
+  '@adonis-agora/authz@0.20.2(@adonisjs/bouncer@4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
     optionalDependencies:
-      '@adonisjs/bouncer': 4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))
-      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/bouncer': 4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))
+      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
 
   '@adonis-agora/filter-client@1.0.0': {}
 
-  '@adonis-agora/filter@1.0.0(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))':
+  '@adonis-agora/filter@1.0.0(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
     optionalDependencies:
-      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
 
-  '@adonis-agora/telescope@0.27.1(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1178.0)(hyparquet-writer@0.18.1)(hyparquet@1.33.2)':
+  '@adonis-agora/telescope@0.27.1(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1178.0)(hyparquet-writer@0.18.1)(hyparquet@1.33.2)':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
     optionalDependencies:
-      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
       '@aws-sdk/client-s3': 3.1178.0
       hyparquet: 1.33.2
       hyparquet-writer: 0.18.1
@@ -4919,15 +4924,15 @@ snapshots:
     transitivePeerDependencies:
       - babel-plugin-macros
 
-  '@adonisjs/auth@10.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))':
+  '@adonisjs/auth@10.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
-      '@adonisjs/presets': 3.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/presets': 3.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))
       basic-auth: 2.0.1
     optionalDependencies:
       '@adonisjs/assembler': 8.6.1(typescript@7.0.2)
-      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
-      '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
+      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
 
   '@adonisjs/bodyparser@11.0.5(@adonisjs/http-server@9.3.2(@adonisjs/application@9.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/config@6.1.0)(@adonisjs/fold@11.1.1))(@adonisjs/events@10.2.0(@adonisjs/application@9.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/config@6.1.0)(@adonisjs/fold@11.1.1))(@adonisjs/fold@11.1.1))(@adonisjs/fold@11.1.1)(@adonisjs/logger@7.1.1)(@boringnode/encryption@1.0.1)(youch@4.1.1))(supports-color@10.2.2)':
     dependencies:
@@ -4944,9 +4949,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@adonisjs/bouncer@4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))':
+  '@adonisjs/bouncer@4.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
       '@poppinss/utils': 7.1.2
     optionalDependencies:
       '@adonisjs/assembler': 8.6.1(typescript@7.0.2)
@@ -4955,7 +4960,7 @@ snapshots:
     dependencies:
       '@poppinss/utils': 7.1.2
 
-  '@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)':
+  '@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)':
     dependencies:
       '@adonisjs/ace': 14.1.2(youch@4.1.1)
       '@adonisjs/application': 9.1.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/config@6.1.0)(@adonisjs/fold@11.1.1)
@@ -4978,9 +4983,9 @@ snapshots:
       '@sindresorhus/is': 8.1.0
       '@types/he': 1.2.3
       error-stack-parser-es: 2.0.1
-      he: 1.2.0
+      he: 2.0.0
       pretty-hrtime: 1.0.3
-      string-width: 8.3.0
+      string-width: 9.0.0
     optionalDependencies:
       '@adonisjs/assembler': 8.6.1(typescript@7.0.2)
       '@vinejs/vine': 4.4.0
@@ -4988,9 +4993,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@adonisjs/drive@4.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1178.0)':
+  '@adonisjs/drive@4.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1178.0)':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
       flydrive: 2.2.0(@aws-sdk/client-s3@3.1178.0)
     optionalDependencies:
       '@adonisjs/assembler': 8.6.1(typescript@7.0.2)
@@ -5067,10 +5072,10 @@ snapshots:
       abstract-logging: 2.0.1
       pino: 10.4.0
 
-  '@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)':
+  '@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
-      '@adonisjs/presets': 3.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/presets': 3.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))
       '@faker-js/faker': 10.6.0
       '@poppinss/hooks': 7.3.1
       '@poppinss/macroable': 1.1.2
@@ -5101,9 +5106,9 @@ snapshots:
       - supports-color
       - tedious
 
-  '@adonisjs/presets@3.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))':
+  '@adonisjs/presets@3.0.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
     optionalDependencies:
       '@adonisjs/assembler': 8.6.1(typescript@7.0.2)
 
@@ -5112,19 +5117,19 @@ snapshots:
       '@poppinss/colors': 4.1.6
       string-width: 8.3.0
 
-  '@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))':
+  '@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
       '@poppinss/macroable': 1.1.2
       '@poppinss/utils': 7.1.2
     optionalDependencies:
       '@adonisjs/assembler': 8.6.1(typescript@7.0.2)
-      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/lucid': 22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)
 
-  '@adonisjs/shield@9.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))':
+  '@adonisjs/shield@9.0.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2)))':
     dependencies:
-      '@adonisjs/core': 7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
-      '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
+      '@adonisjs/core': 7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
+      '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.0(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@adonisjs/core@7.7.1(@adonisjs/assembler@8.6.1(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.11))(pg@8.23.1)(supports-color@10.2.2))
       csrf: 3.1.0
     optionalDependencies:
       '@adonisjs/assembler': 8.6.1(typescript@7.0.2)
@@ -7359,7 +7364,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  he@1.2.0: {}
+  he@2.0.0: {}
 
   highlight.js@10.7.3: {}
 
@@ -8264,6 +8269,11 @@ snapshots:
       strip-ansi: 6.0.1
 
   string-width@8.3.0:
+    dependencies:
+      get-east-asian-width: 1.7.0
+      strip-ansi: 7.2.0
+
+  string-width@9.0.0:
     dependencies:
       get-east-asian-width: 1.7.0
       strip-ansi: 7.2.0
