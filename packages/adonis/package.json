@@ -197,20 +197,20 @@
     "@adonisjs/core": "7.7.2",
     "@adonisjs/drive": "4.0.0",
     "@adonisjs/lucid": "22.5.1",
-    "@aws-sdk/client-s3": "3.1178.0",
-    "@mediabunny/server": "1.66.5",
+    "@aws-sdk/client-s3": "3.1189.0",
+    "@mediabunny/server": "1.66.7",
     "@smithy/util-stream": "4.8.2",
-    "@tanstack/intent": "0.5.6",
+    "@tanstack/intent": "0.5.7",
     "@types/better-sqlite3": "9.6.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "aws-sdk-client-mock": "4.1.0",
     "better-sqlite3": "13.2.0",
-    "ioredis": "6.1.0",
+    "ioredis": "6.2.0",
     "luxon": "3.7.2",
-    "mediabunny": "1.66.5",
+    "mediabunny": "1.66.7",
     "mysql2": "3.24.6",
     "pg": "8.23.1",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "tempura": "1.0.1",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
@@ -219,6 +219,6 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@adonis-agora/filter": "^1.0.0"
+    "@adonis-agora/filter": "^1.0.1"
   }
 }
