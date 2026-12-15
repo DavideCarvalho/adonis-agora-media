@@ -1,5 +1,11 @@
 # @adonis-agora/media-dashboard
 
+## 10.0.1
+
+### Patch Changes
+
+- [#418](https://github.com/DavideCarvalho/adonis-agora-media/pull/418) [`67de4fd`](https://github.com/DavideCarvalho/adonis-agora-media/commit/67de4fdec5b4e95ee63b828b4598258313f7ee2e) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - chore(deps): refresh dependency versions within patch/minor ranges.
+
 ## 10.0.0
 
 ### Major Changes
