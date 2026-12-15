@@ -31,7 +31,7 @@
     "@adonisjs/assembler": "8.6.2",
     "@adonisjs/auth": "10.1.1",
     "@adonisjs/bouncer": "4.0.1",
-    "@arethetypeswrong/cli": "0.18.5",
+    "@arethetypeswrong/cli": "0.18.6",
     "@biomejs/biome": "2.6.9",
     "@changesets/changelog-github": "1.0.1",
     "@changesets/cli": "3.0.3",
