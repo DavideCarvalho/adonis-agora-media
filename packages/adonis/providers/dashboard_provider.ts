@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { ApplicationService, HttpRouterService } from '@adonisjs/core/types';
 import { currentTenantFilter, tenantLabels } from '../src/agora/tenancy.js';
+import { resolveAppConfig } from '../src/app_config.js';
 import {
   type AccessDeniedInfo,
   resolveAccessDeniedPage,
@@ -134,7 +135,7 @@ export default class MediaDashboardProvider {
   readonly #federated = new Map<string, Promise<FederatedApp>>();
 
   async boot() {
-    const config = this.app.config.get<MediaDashboardConfig>('media_dashboard', {});
+    const config = await resolveAppConfig<MediaDashboardConfig>(this.app, 'media_dashboard', {});
     if (config.enabled === false) return;
     const redisConnections = this.#redisConnections();
     for (const [key, entry] of Object.entries(config.apps ?? {})) {
@@ -161,11 +162,12 @@ export default class MediaDashboardProvider {
       });
     }
     const controlPlaneApps = Object.values(config.apps ?? {}).some(isControlPlaneConsoleApp);
-    if (
-      controlPlaneApps &&
-      this.app.config.get<{ topology?: string } | undefined>('media', undefined)?.topology !==
-        'control-plane'
-    ) {
+    const media = await resolveAppConfig<{ topology?: string } | undefined>(
+      this.app,
+      'media',
+      undefined,
+    );
+    if (controlPlaneApps && media?.topology !== 'control-plane') {
       this.#warn(
         "[@adonis-agora/media] media_dashboard.apps lists control-plane apps, but config/media.ts is not topology: 'control-plane': they will show no media",
       );
@@ -181,13 +183,16 @@ export default class MediaDashboardProvider {
     };
     const decide = resolved ? gate : null;
 
+    // The console's service settings (media/drive/dashboard), resolved once from config providers.
+    const settings = await this.#serviceConfig(config);
+
     // Developer tools on the app's dev MCP endpoint, when `@adonis-agora/agent/mcp_provider` bound
     // its hub (its `register()` ran before any `boot()`). Gated by this console's own `authorize`.
-    await this.#registerDevTools(config, gate);
+    await this.#registerDevTools(config, settings, gate);
 
     // The console switcher: this console joins the app's `'agora.consoles'` registry so the other
     // Agora consoles can link to it (and search it), and it can link to them.
-    await this.#registerConsole(config, gate);
+    await this.#registerConsole(config, settings, gate);
 
     await this.app.booted(async () => {
       // How this console signs its commands to each other app; a misconfigured one fails the boot.
@@ -195,7 +200,7 @@ export default class MediaDashboardProvider {
       // Said once per process, when the routes mount.
       if (!config.authorize) this.#warn(NO_AUTHORIZE_WARNING);
       const router = await this.app.container.make('router');
-      this.#registerRoutes(router, config, decide);
+      this.#registerRoutes(router, config, settings, decide);
     });
   }
 
@@ -250,8 +255,7 @@ export default class MediaDashboardProvider {
    * and a request at hand, it is confined to the tenants this viewer may see (see
    * {@link #consoleScope}); without a request (no viewer), it sees nothing of a tenant.
    */
-  #service(config: MediaDashboardConfig): (ctx?: HttpContext) => Promise<DashboardService> {
-    const settings = this.#serviceConfig(config);
+  #service(settings: ConsoleServiceConfig): (ctx?: HttpContext) => Promise<DashboardService> {
     return async (ctx) => {
       const manager = await this.app.container.make(MediaManager);
       if (!manager.tenancy?.enabled) return buildConsoleService(manager, settings);
@@ -267,8 +271,9 @@ export default class MediaDashboardProvider {
   #routeService(
     config: MediaDashboardConfig,
     apiBase: string,
+    settings: ConsoleServiceConfig,
   ): (ctx: HttpContext) => Promise<ConsoleService> {
-    const local = this.#service(config);
+    const local = this.#service(settings);
     return async (ctx) => {
       const picked = this.#selectedApp(config, ctx);
       if (picked === undefined) return local(ctx);
@@ -278,7 +283,7 @@ export default class MediaDashboardProvider {
         const manager = await this.app.container.make(MediaManager);
         return buildPartitionConsoleService(
           manager,
-          this.#serviceConfig(config),
+          settings,
           picked,
           spec.actions ?? config.actions ?? false,
         );
@@ -414,8 +419,8 @@ export default class MediaDashboardProvider {
   }
 
   /** The config the console's service is built from (this console's own, over the app's). */
-  #serviceConfig(config: MediaDashboardConfig): ConsoleServiceConfig {
-    return { ...readConsoleServiceConfig(this.app.config), console: config };
+  async #serviceConfig(config: MediaDashboardConfig): Promise<ConsoleServiceConfig> {
+    return readConsoleServiceConfig(this.app, { console: config });
   }
 
   /**
@@ -491,9 +496,10 @@ export default class MediaDashboardProvider {
 
   async #registerDevTools(
     config: MediaDashboardConfig,
+    settings: ConsoleServiceConfig,
     decide: (ctx: HttpContext) => Promise<ConsoleAuthorizeDecision>,
   ): Promise<void> {
-    const service = this.#service(config);
+    const service = this.#service(settings);
     // An auxiliary feature: a hub that throws must not take the app's boot down with it.
     try {
       await registerMediaDevTools(this.app.container, {
@@ -518,11 +524,12 @@ export default class MediaDashboardProvider {
 
   async #registerConsole(
     config: MediaDashboardConfig,
+    settings: ConsoleServiceConfig,
     decide: (ctx: HttpContext) => Promise<ConsoleAuthorizeDecision>,
   ): Promise<void> {
     const basePath = normalizePath(config.basePath ?? '/media/dashboard');
-    const service = this.#service(config);
-    const diskNames = this.#resolveDiskNames(config);
+    const service = this.#service(settings);
+    const diskNames = consoleDiskNames(settings);
     try {
       await registerAgoraConsole(
         this.app.container,
@@ -560,6 +567,7 @@ export default class MediaDashboardProvider {
   #registerRoutes(
     router: HttpRouterService,
     config: MediaDashboardConfig,
+    settings: ConsoleServiceConfig,
     decide: ((ctx: HttpContext) => Promise<ConsoleAuthorizeDecision>) | null,
   ): void {
     const basePath = normalizePath(config.basePath ?? '/media/dashboard');
@@ -613,7 +621,7 @@ export default class MediaDashboardProvider {
             },
           ]
         : [];
-    const service = this.#routeService(config, apiBase);
+    const service = this.#routeService(config, apiBase, settings);
 
     this.#mountApi(router, apiBase, config, service, [...authorizeGate('api'), ...middleware]);
     this.#mountSpa(router, basePath, config, { apiBase, uploadsBase, tusBase, actions }, [
@@ -1047,11 +1055,6 @@ export default class MediaDashboardProvider {
     });
     group.prefix(basePath);
     applyMiddleware(group, middleware);
-  }
-
-  /** Derive browsable disk names from the media config when the console config does not list them. */
-  #resolveDiskNames(config: MediaDashboardConfig): string[] {
-    return consoleDiskNames(this.#serviceConfig(config));
   }
 }
 

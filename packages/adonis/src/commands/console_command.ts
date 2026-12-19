@@ -48,7 +48,7 @@ export abstract class MediaConsoleCommand extends BaseCommand {
   override async run(): Promise<void> {
     try {
       const manager = (await this.app.container.make(MediaManager)) as MediaManager;
-      const config = readConsoleServiceConfig(this.app.config);
+      const config = await readConsoleServiceConfig(this.app);
       if (!manager.tenancy?.enabled) {
         if (this.tenant !== undefined) {
           throw new CommandRefusal('--tenant needs tenancy on (`tenancy` in config/media.ts)');

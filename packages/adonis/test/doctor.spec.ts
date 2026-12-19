@@ -1,3 +1,4 @@
+import { configProvider } from '@adonisjs/core';
 import { describe, expect, it, vi } from 'vitest';
 import { AGORA_DOCTOR_BINDING } from '../src/doctor/agora_doctor.js';
 import {
@@ -234,6 +235,68 @@ describe('media doctor checks', () => {
     expect(both.message).toContain(
       'resumable upload sessions and direct upload sessions tables have no updated_at',
     );
+  });
+
+  it('resolves configProvider-backed config/media.ts and config/media_dashboard.ts', async () => {
+    const app = (media: unknown, dashboard?: unknown) =>
+      ({
+        config: {
+          get: (key: string, def: unknown) =>
+            key === 'media' ? media : key === 'media_dashboard' ? dashboard : def,
+        },
+        container: { make: async () => undefined },
+      }) as never;
+    const media = configProvider.create(async () => ({
+      disk: 's3',
+      disks: { s3: async () => ({}) },
+      collections: [{ name: 'docs', access: { read: 'public' } }],
+      accountConsole: { collections: ['docs'] },
+    }));
+    const dashboard = configProvider.create(async () => ({
+      authorize: () => true,
+    }));
+    const doctorApp = app(media, dashboard);
+
+    const disk = mediaDoctorChecks.find((c) => c.id === 'media.disks');
+    expect(await disk?.run(doctorApp)).toMatchObject({
+      status: 'ok',
+      message: expect.stringContaining('s3'),
+    });
+    const gate = mediaDoctorChecks.find((c) => c.id === 'media.console-gate');
+    expect(await gate?.run(doctorApp)).toMatchObject({ status: 'ok' });
+    const account = mediaDoctorChecks.find((c) => c.id === 'media.account-console');
+    expect(await account?.run(doctorApp)).toMatchObject({ status: 'ok' });
+    const topology = mediaDoctorChecks.find((c) => c.id === 'media.topology');
+    expect(await topology?.run(doctorApp)).toMatchObject({ status: 'ok' });
+  });
+
+  it('reports a throwing configProvider instead of saying the config is absent', async () => {
+    const broken = configProvider.create(async () => {
+      throw new Error('config server down');
+    });
+    const app = (media: unknown, dashboard?: unknown) =>
+      ({
+        config: {
+          get: (key: string, def: unknown) =>
+            key === 'media' ? media : key === 'media_dashboard' ? dashboard : def,
+        },
+        container: { make: async () => undefined },
+      }) as never;
+    const doctorApp = app(broken, broken);
+
+    for (const id of [
+      'media.disks',
+      'media.console-gate',
+      'media.account-console',
+      'media.topology',
+    ]) {
+      const result = await mediaDoctorChecks.find((c) => c.id === id)?.run(doctorApp);
+      expect(result).toMatchObject({
+        status: 'error',
+        message: expect.stringContaining('config server down'),
+      });
+      expect((result as { message?: string })?.message).not.toMatch(/not present/);
+    }
   });
 
   it('MediaProvider registers its checks from boot()', async () => {

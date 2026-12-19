@@ -1,3 +1,5 @@
+import type { ApplicationService } from '@adonisjs/core/types';
+import { resolveAppConfig } from '../app_config.js';
 import type { MediaStore } from '../media_store.js';
 import { partitionStore } from '../topology/partition_store.js';
 import type { MediaDashboardConfig } from './define_config.js';
@@ -23,18 +25,43 @@ export interface ConsoleServiceConfig {
   storage?: boolean;
 }
 
-/** Read {@link ConsoleServiceConfig} from an app's config. */
-export function readConsoleServiceConfig(config: {
-  get<T>(key: string, defaultValue?: unknown): T;
-}): ConsoleServiceConfig {
-  const media = config.get<ConsoleServiceConfig['media']>('media', {});
-  const drive = config.get<ConsoleServiceConfig['drive'] | undefined>('drive', undefined);
+/**
+ * Read {@link ConsoleServiceConfig} from an app's config, resolving `configProvider` values the
+ * same way the media provider does at boot (`configProvider.resolve(app, raw) ?? raw`). A plain
+ * config object keeps working unchanged.
+ */
+export async function readConsoleServiceConfig(
+  app: ApplicationService,
+  resolved?: { console?: MediaDashboardConfig },
+): Promise<ConsoleServiceConfig> {
+  const media = await resolveAppConfig<ConsoleServiceConfig['media']>(app, 'media', {});
+  const rawDrive = app.config.get<unknown>('drive', undefined);
+  const drive =
+    rawDrive === undefined || rawDrive === null
+      ? undefined
+      : normalizeDriveConfig(await resolveAppConfig<unknown>(app, 'drive', undefined));
+  const console =
+    resolved?.console ?? (await resolveAppConfig<MediaDashboardConfig>(app, 'media_dashboard', {}));
   return {
-    console: config.get<MediaDashboardConfig>('media_dashboard', {}),
+    console,
     media,
     drive: drive ?? {},
-    storage: drive !== undefined && drive !== null ? true : hasDisks(media),
+    storage: rawDrive !== undefined && rawDrive !== null ? true : hasDisks(media),
   };
+}
+
+/**
+ * `config/drive.ts` resolution yields `{ config: { default, services }, ... }` for Drive's
+ * `defineConfig()` provider and `{ default, services }` for a hand-rolled config.
+ */
+function normalizeDriveConfig(value: unknown): ConsoleServiceConfig['drive'] {
+  if (!value || typeof value !== 'object') return {};
+  const wrapper = value as { config?: unknown; default?: unknown };
+  const config =
+    wrapper.config && typeof wrapper.config === 'object'
+      ? (wrapper.config as { default?: unknown })
+      : (value as { default?: unknown });
+  return typeof config.default === 'string' ? { default: config.default } : {};
 }
 
 /** A disk named in `config/media.ts`: `disk`, or any key of `disks`. */

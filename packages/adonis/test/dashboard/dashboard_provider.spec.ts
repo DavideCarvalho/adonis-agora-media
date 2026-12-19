@@ -1,3 +1,4 @@
+import { configProvider } from '@adonisjs/core';
 import { describe, expect, it, vi } from 'vitest';
 
 /**
@@ -370,6 +371,69 @@ describe('MediaDashboardProvider (embedded in @adonis-agora/media)', () => {
 
     expect(disk.getSignedUrl).toHaveBeenCalled();
     expect(body?.url).toBe('https://internal.invalid/signed');
+  });
+
+  it('resolves configProvider-backed config/media.ts and config/media_dashboard.ts', async () => {
+    const { default: MediaDashboardProvider } = await import(
+      '../../providers/dashboard_provider.js'
+    );
+    const { router, groups } = makeFakeRouter();
+    const guard = { __guard: 'provider-auth' };
+    const dashboardConfig = configProvider.create(async () => ({
+      basePath: '/console',
+      middleware: guard,
+    }));
+    const mediaConfig = configProvider.create(async () => ({
+      disk: 's3',
+      delivery: { mode: 'proxy' },
+    }));
+    const disk = {
+      capabilities: { presign: true, multipart: true, publicUrls: true, list: true },
+      copy: vi.fn(),
+      move: vi.fn(),
+      deleteMany: vi.fn(),
+      list: vi.fn(),
+      size: vi.fn(),
+      stat: vi.fn(async () => ({ size: 42 })),
+      getSignedUrl: vi.fn(async () => 'https://internal.invalid/signed'),
+    };
+    const manager = {
+      storage: { defaultDisk: 's3', disk: () => disk },
+      hasResumable: false,
+    };
+    const { app, bootedHandlers, make } = makeFakeApp(
+      { media_dashboard: dashboardConfig, media: mediaConfig },
+      router,
+      manager,
+    );
+    const provider = new MediaDashboardProvider(app as never);
+    await provider.boot();
+    await bootedHandlers[0]?.();
+
+    expect(groups.flatMap((g) => g.middleware)).toContain(guard);
+    expect(router.get.mock.calls.some((c) => c[0] === '/topology')).toBe(true);
+    const disksHandler = router.get.mock.calls.find((c) => c[0] === '/disks')?.[1] as (
+      ctx: unknown,
+    ) => Promise<unknown>;
+    let disksBody: { data: Array<{ name: string }> } | undefined;
+    await disksHandler({
+      response: {
+        status: () => ({
+          json: (payload: { data: Array<{ name: string }> }) => (disksBody = payload),
+        }),
+      },
+    });
+    expect(disksBody?.data[0]?.name).toBe('s3');
+    const objectHandler = router.get.mock.calls.find((c) => c[0] === '/object')?.[1] as (
+      ctx: unknown,
+    ) => Promise<unknown>;
+    let body: { url?: string } | undefined;
+    await objectHandler({
+      request: { input: (key: string) => ({ disk: 's3', key: 'a.txt' })[key] },
+      response: { status: () => ({ json: (payload: unknown) => (body = payload as never) }) },
+    });
+    expect(body?.url).toBe('/console/api/object/raw?disk=s3&key=a.txt');
+    expect(make).toHaveBeenCalledWith('router');
   });
 
   it('enabled: false skips registration entirely — no "booted" hook is even queued', async () => {
