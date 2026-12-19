@@ -93,6 +93,52 @@ export default defineConfig({
 })
 ```
 
+## Live config reload (no redeploy)
+
+`config/media.ts` can stay a plain config object, or export a `configProvider` from `@adonisjs/core`
+so its values are resolved from another source (a config server, `@adonis-agora/config`) at boot and
+again on every reload:
+
+```ts
+// config/media.ts
+import { configProvider } from '@adonisjs/core'
+import { defineConfig, stores } from '@adonis-agora/media'
+import config from '@adonis-agora/config/services/main'
+
+export default configProvider.create(async () =>
+  defineConfig({
+    disk: config.media.disk,
+    store: 'lucid',
+    stores: { lucid: stores.lucid({ connection: config.media.database }) },
+    collections: config.media.collections,
+  })
+)
+```
+
+The `MediaManager` singleton exposes `reload(nextConfig?)`. Without arguments it re-resolves
+`config/media.ts` (runs `configProvider` again, then `defineConfig` and the topology/tenant
+validation); with an argument it validates and applies that config directly. The config-dependent
+pieces are built before anything is swapped, then swapped atomically **on the same manager instance**:
+an invalid config throws and the previous configuration keeps serving. Reload covers the manager's
+services (store, upload-session stores, configured disks, image processor,
+collections/delivery/access, attachments, uploads, tenancy/topology). Boot-time wiring — mounted HTTP
+routes and their middleware, the account-console page registration and the federated console
+channel — stays as configured at boot. Operations in flight keep the objects they started with, and
+an active `media.fake()` twin stays until `media.restore()`.
+
+Wire it to the config server's change events in a provider:
+
+```ts
+import media from '@adonis-agora/media/services/main'
+import config from '@adonis-agora/config/services/main'
+
+config.onChange('media.*', () => {
+  void media.reload().catch((error) => {
+    logger.warn({ err: error }, 'invalid media config; keeping the previous one')
+  })
+})
+```
+
 ## Use
 
 The provider binds a singleton `MediaManager`; reach it with the service import (or `@inject()` it).
