@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@adonis-agora/authkit-client':
-        specifier: 1.1.1
-        version: 1.1.1(b225f1545d9617c56b9b141eb9302665)
+        specifier: 1.1.2
+        version: 1.1.2(b225f1545d9617c56b9b141eb9302665)
       '@adonisjs/assembler':
         specifier: 8.6.2
         version: 8.6.2(typescript@7.0.2)
@@ -241,7 +241,7 @@ importers:
     dependencies:
       '@adonis-agora/authkit-client':
         specifier: '>=0.18.0 <2.0.0'
-        version: 1.1.1(b225f1545d9617c56b9b141eb9302665)
+        version: 1.1.2(b225f1545d9617c56b9b141eb9302665)
       '@adonis-agora/authkit-server':
         specifier: '>=0.60.0 <2.0.0'
         version: 0.90.2(382a9aaf305b1d17cd53a7f2140e2f8c)
@@ -456,8 +456,8 @@ importers:
 
 packages:
 
-  '@adonis-agora/authkit-client@1.1.1':
-    resolution: {integrity: sha512-6D16DXWUvSM/u2g/z2na57JWFf/FfBTK0OMD7AgF/loCqS99Iw919guQpsv0/KrS7cGuT48GNRLSxsmxHUwTcA==}
+  '@adonis-agora/authkit-client@1.1.2':
+    resolution: {integrity: sha512-Tmb0bKps7gjx3KTUzXbvEgqTTwnvWbFGaYzzwqS6GNATJBQAfYBHtkHI7DEkzxzU5jHL8vkvw+TbWJ/ElJwrZQ==}
     engines: {node: '>=24'}
     peerDependencies:
       '@adonis-agora/resilience': '>=0.1.0 <2.0.0'
@@ -475,8 +475,8 @@ packages:
     resolution: {integrity: sha512-fxfFlNj8N8/dLdmQ7fJLKpDub7oBhF9sXBpT5YBxR17HlGDqMtp8V4J5J4WmPWZBGUdiMT/MHy3JmLPiTBhDxQ==}
     engines: {node: '>=24'}
 
-  '@adonis-agora/authkit-core@1.0.1':
-    resolution: {integrity: sha512-nDWOMC6TGYr9oEwyvDAKhxEKuCBo87bQ5Ds1HezOOgN+LLxrT/EcRdDSXseAU8uhuTBvUunKlxhtzCaCaZjWmg==}
+  '@adonis-agora/authkit-core@1.0.2':
+    resolution: {integrity: sha512-A3GVgfduvAdsb0Hxe1pt92dSJ16aRd1wfmRRW/8mmX5WhAV83UPF+8MIpHs5YalARCsVMkpSTl/52/KUKoHL6Q==}
     engines: {node: '>=24'}
 
   '@adonis-agora/authkit-server@0.90.2':
@@ -3499,8 +3499,8 @@ packages:
   jose@6.2.15:
     resolution: {integrity: sha512-qdF6ewcZARtef63fJ9AKKZPgxw+t7USH6HLXYcD4CrdmSvDp79rpJSPFEKc90QBeGS63u1KQtN2MZQHC0yDIzA==}
 
-  jose@6.2.18:
-    resolution: {integrity: sha512-doV4thUwgkrycJH4yLeqwTGIIZphHl+pk7CPReuMIhYhncmgzdko85MaCG4YQFTxqMFr1/oEH32tZuKKovcDEg==}
+  jose@6.3.1:
+    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -4825,19 +4825,19 @@ packages:
 
 snapshots:
 
-  '@adonis-agora/authkit-client@1.1.1(b225f1545d9617c56b9b141eb9302665)':
+  '@adonis-agora/authkit-client@1.1.2(b225f1545d9617c56b9b141eb9302665)':
     dependencies:
-      '@adonis-agora/authkit-core': 1.0.1
+      '@adonis-agora/authkit-core': 1.0.2
       '@adonisjs/auth': 10.1.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2)))
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
       '@adonisjs/session': 8.4.0(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))
-      jose: 6.2.18
+      jose: 6.3.1
     optionalDependencies:
       '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2)
 
   '@adonis-agora/authkit-core@0.10.1': {}
 
-  '@adonis-agora/authkit-core@1.0.1': {}
+  '@adonis-agora/authkit-core@1.0.2': {}
 
   '@adonis-agora/authkit-server@0.90.2(382a9aaf305b1d17cd53a7f2140e2f8c)':
     dependencies:
@@ -7498,7 +7498,7 @@ snapshots:
 
   jose@6.2.15: {}
 
-  jose@6.2.18: {}
+  jose@6.3.1: {}
 
   js-tokens@4.0.0: {}
 
