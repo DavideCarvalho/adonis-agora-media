@@ -6,6 +6,7 @@ import {
   TENANCY_OFF,
 } from './agora/tenancy.js';
 import { AttachmentManager } from './attachment.js';
+import type { MediaConfig } from './define_config.js';
 import type { DeliveryMode, OnDemandImageConfig } from './delivery.js';
 import type { DeliverySigningConfig } from './delivery_signing.js';
 import { DirectUploadManager } from './direct_upload.js';
@@ -110,6 +111,29 @@ export interface MediaManagerOptions {
   topology?: MediaTopology;
   /** A person's own files on the control plane (`media.accounts`): a tenant's, or `accounts`. */
   accounts?: TenantAccounts;
+  /**
+   * Provider-supplied hooks used by {@link MediaManager.reload}. Set by `MediaProvider`; a
+   * hand-built manager has no config source to re-resolve.
+   *
+   * @internal
+   */
+  configHooks?: MediaManagerConfigHooks;
+}
+
+/**
+ * How a provider-bound manager re-resolves its config and rebuilds the config-dependent parts on
+ * {@link MediaManager.reload}.
+ *
+ * @internal
+ */
+export interface MediaManagerConfigHooks {
+  /**
+   * No input: re-resolve `config/media.ts` (including a `configProvider`) and validate it. With an
+   * input: validate that config directly. Either way runs `defineConfig` + the library's checks.
+   */
+  resolve: (input?: MediaConfig) => Promise<MediaConfig>;
+  /** Build fresh {@link MediaManagerOptions} for a validated config. */
+  build: (config: MediaConfig) => Promise<MediaManagerOptions>;
 }
 
 /**
@@ -124,25 +148,31 @@ export interface MediaManagerOptions {
  * ```
  */
 export class MediaManager {
-  readonly #storage: StorageManager;
-  readonly #library: MediaLibrary;
-  readonly #access: MediaAccess;
-  readonly #attachments: AttachmentManager;
-  readonly #store: MediaStore;
-  readonly #uploads: UploadManager;
+  #storage: StorageManager;
+  #library: MediaLibrary;
+  #access: MediaAccess;
+  #attachments: AttachmentManager;
+  #store: MediaStore;
+  #uploads: UploadManager;
   /** Resumable (TUS) upload coordinator — present only when a session store is configured. */
-  readonly #resumable: ResumableUploadManager | undefined;
+  #resumable: ResumableUploadManager | undefined;
   /** Session-backed direct upload coordinator — present only when a session store is configured. */
-  readonly #direct: DirectUploadManager | undefined;
+  #direct: DirectUploadManager | undefined;
   /** Kept so {@link fake} can build an in-memory twin with the same collections and settings. */
-  readonly #options: MediaManagerOptions;
+  #options: MediaManagerOptions;
+  /** Provider-supplied {@link reload} hooks. */
+  #configHooks: MediaManagerConfigHooks | undefined;
+  /** Serializes concurrent reloads so the last one always wins cleanly. */
+  #reloadQueue: Promise<void> = Promise.resolve();
   /** The in-memory twin every accessor defers to while {@link fake} is active. */
   #fake: { manager: MediaManager; handle: MediaFake; access: MediaAccess } | undefined;
   /** {@link controlPlaneLibrary}'s libraries, by partition (`''`: the whole store). */
   readonly #partitionLibraries = new Map<string, MediaLibrary>();
 
   constructor(options: MediaManagerOptions) {
-    this.#options = options;
+    const { configHooks, ...plainOptions } = options;
+    this.#configHooks = configHooks;
+    this.#options = plainOptions;
     this.#store = options.store;
     this.#storage = new StorageManager({ default: options.defaultDisk, resolve: options.resolve });
     const libraryOptions = this.#libraryOptions(options.store, options.tenancy);
@@ -218,6 +248,73 @@ export class MediaManager {
           : {}),
       });
     }
+  }
+
+  /**
+   * Reload the media configuration in place, keeping this same {@link MediaManager} instance (the
+   * `@adonis-agora/media/services/main` singleton and anything holding the manager keep working).
+   *
+   * - Without arguments: re-resolves the config source — `config/media.ts`, including a
+   *   `configProvider` that pulls values from a config server / `@adonis-agora/config`.
+   * - With a config: validates and applies that config directly.
+   *
+   * The next config goes through the library's own `defineConfig` + topology/tenant validation and
+   * the config-dependent pieces are built BEFORE anything is swapped (store, upload-session stores,
+   * configured disks, image processor, library/collections/delivery/access, attachments, uploads,
+   * tenancy, topology). If resolving, validating or building fails, this throws and the previous
+   * configuration keeps serving untouched. The swap itself is synchronous: new calls see the new
+   * config, while operations already in flight keep using the objects they started with (there are
+   * no closeable transports to shut down; old clients are left to GC). An active {@link fake} twin is
+   * preserved until {@link restore}.
+   *
+   * Boot-time wiring in `MediaProvider` is NOT remounted by a reload: HTTP routes and their
+   * middleware, the account-console page registration and the federated console channel stay as
+   * configured at boot. Reload covers the {@link MediaManager} and the services it composes.
+   *
+   * ```ts
+   * import media from '@adonis-agora/media/services/main'
+   * await media.reload()
+   * ```
+   */
+  reload(nextConfig?: MediaConfig): Promise<MediaConfig> {
+    const run = this.#reloadQueue.then(
+      () => this.#performReload(nextConfig),
+      () => this.#performReload(nextConfig),
+    );
+    this.#reloadQueue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  }
+
+  async #performReload(nextConfig?: MediaConfig): Promise<MediaConfig> {
+    const hooks = this.#configHooks;
+    if (!hooks) {
+      throw new Error(
+        '[@adonis-agora/media] reload() is only available on the MediaManager bound by MediaProvider (config/media.ts). Register the media provider, or call reload() on that manager.',
+      );
+    }
+
+    // Resolve + validate first, then build the next components; both happen before the swap, so a
+    // throw here leaves the previous config serving untouched.
+    const config = await hooks.resolve(nextConfig);
+    const options = await hooks.build(config);
+    const fresh = new MediaManager({ ...options, configHooks: hooks });
+
+    // Atomic, synchronous swap of the config-dependent components. `#fake` is deliberately kept as
+    // is: an active fake twin stays in place until `restore()`.
+    this.#options = fresh.#options;
+    this.#store = fresh.#store;
+    this.#storage = fresh.#storage;
+    this.#library = fresh.#library;
+    this.#access = fresh.#access;
+    this.#attachments = fresh.#attachments;
+    this.#uploads = fresh.#uploads;
+    this.#resumable = fresh.#resumable;
+    this.#direct = fresh.#direct;
+    this.#partitionLibraries.clear();
+    return config;
   }
 
   /** What a {@link MediaLibrary} over `store` is built from: this manager's settings. */
@@ -424,8 +521,12 @@ export class MediaManager {
     sessionId: string,
     input: Omit<AttachExistingInput, 'key' | 'disk' | 'size'>,
   ): Promise<MediaRecord> {
-    const { key, disk, size } = await this.resumable.complete(sessionId);
-    return this.library.attachExisting({ ...input, key, disk, size });
+    // Snapshot the components so a concurrent reload() cannot mix an old session store with a new
+    // library mid-operation.
+    const resumable = this.resumable;
+    const library = this.library;
+    const { key, disk, size } = await resumable.complete(sessionId);
+    return library.attachExisting({ ...input, key, disk, size });
   }
 
   /**
@@ -463,8 +564,11 @@ export class MediaManager {
     input: Omit<AttachExistingInput, 'key' | 'disk' | 'size'>,
     parts: MultipartPart[] = [],
   ): Promise<MediaRecord> {
-    const { key, disk, size } = await this.direct.complete(sessionId, parts);
-    return this.library.attachExisting({ ...input, key, disk, size });
+    // Snapshot so a concurrent reload() cannot mix old sessions with a new library mid-operation.
+    const direct = this.direct;
+    const library = this.library;
+    const { key, disk, size } = await direct.complete(sessionId, parts);
+    return library.attachExisting({ ...input, key, disk, size });
   }
 
   /**

@@ -1,4 +1,5 @@
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { configProvider } from '@adonisjs/core';
 import type { HttpContext } from '@adonisjs/core/http';
 import type { ApplicationService, HttpRouterService } from '@adonisjs/core/types';
 import type { MiddlewareFn, ParsedNamedMiddleware } from '@adonisjs/core/types/http';
@@ -19,6 +20,7 @@ import { buildConsoleService, readConsoleServiceConfig } from '../src/dashboard/
 import {
   assertMediaTopology,
   type DirectUploadPolicyModule,
+  defineConfig,
   type MediaConfig,
 } from '../src/define_config.js';
 import type { DirectUploadRequest } from '../src/direct_upload_handler.js';
@@ -50,7 +52,11 @@ import {
 import { sanitizeFileName } from '../src/file_name.js';
 import { isMimeType } from '../src/http_safety.js';
 import type { ImageProcessor } from '../src/image_processor.js';
-import { MediaManager } from '../src/media_manager.js';
+import {
+  MediaManager,
+  type MediaManagerConfigHooks,
+  type MediaManagerOptions,
+} from '../src/media_manager.js';
 import type { UploadSessionStore } from '../src/resumable_upload.js';
 import { setBootedApp } from '../src/services/booted_app.js';
 import { describeMediaConfig } from '../src/stack.js';
@@ -60,7 +66,7 @@ import { resolveTenantVerifier } from '../src/topology/auth.js';
 import { resolveMediaTenant } from '../src/topology/authkit_tenant.js';
 import { MediaControlPlane } from '../src/topology/control_plane.js';
 import { partitionStore } from '../src/topology/partition_store.js';
-import { buildTenantManager, standaloneAccountsOf } from '../src/topology/tenant_manager.js';
+import { standaloneAccountsOf, tenantManagerOptions } from '../src/topology/tenant_manager.js';
 import type { TusRequest } from '../src/tus.js';
 import { TusUploadHandler } from '../src/tus.js';
 import type { DirectUploadPolicy, MultipartPart } from '../src/types.js';
@@ -82,7 +88,12 @@ export default class MediaProvider {
   /** The channel this app answers other apps' federated consoles on (`consoleCommands`). */
   #consoleChannel: RedisConsoleChannel | undefined;
   /** See {@link MediaProvider.#resolvedConfig}. */
-  #resolvedConfigPromise: Promise<{ config: MediaConfig }> | undefined;
+  #resolvedConfigPromise: Promise<MediaConfig> | undefined;
+  /** Reload hooks handed to the {@link MediaManager} singleton. */
+  readonly #configHooks: MediaManagerConfigHooks = {
+    resolve: (input) => this.#loadConfig(input),
+    build: (config) => this.#buildManagerOptions(config),
+  };
 
   constructor(protected app: ApplicationService) {}
 
@@ -94,174 +105,187 @@ export default class MediaProvider {
     setBootedApp(this.app);
 
     this.app.container.singleton(MediaManager, async () => {
-      // A tenant's url/token/partition: what config/media.ts sets, else authkit-client's.
-      const { config } = await this.#resolvedConfig();
-      assertMediaTopology(config);
-      // A tenant: records, files and conversions live on the control plane.
-      if (config.topology === 'tenant' && config.tenant) return buildTenantManager(config);
-
-      // Validate + build the store from config first, so a misconfigured `store` fails fast (before
-      // we touch Drive) rather than silently booting on a non-durable in-memory fallback.
-      // Organizations as tenants: off unless `config/context.ts` (or `tenancy` here) turns it on.
-      const tenancy = resolveMediaTenancy(config.tenancy);
-      const ctx: StoreContext = { app: this.app, ...(tenancy.enabled ? { tenancy: true } : {}) };
-      const store = await resolveStore(config, ctx);
-      const imageProcessor = await this.#resolveImageProcessor(config);
-
-      // Build the resumable (TUS) session store only when `uploads.resumable` is configured, so its
-      // peer (`@adonisjs/lucid`) loads lazily and the resumable subsystem stays fully opt-in.
-      const resumable = config.uploads?.resumable;
-      const uploadSessions: UploadSessionStore | undefined = resumable
-        ? await resolveUploadSessionStore(
-            {
-              ...(resumable.store !== undefined ? { store: resumable.store } : {}),
-              ...(resumable.stores !== undefined ? { stores: resumable.stores } : {}),
-            },
-            { app: this.app, ...(tenancy.enabled ? { tenancy: true } : {}) },
-          )
-        : undefined;
-
-      // Same lazy, opt-in construction for the session-backed direct upload store. It may share
-      // the resumable store's Lucid tables, but each subsystem owns its store INSTANCE so enabling
-      // one never implies the other.
-      const direct = config.uploads?.direct;
-      const directUploadSessions: UploadSessionStore | undefined = direct
-        ? await resolveUploadSessionStore(
-            {
-              ...(direct.store !== undefined ? { store: direct.store } : {}),
-              ...(direct.stores !== undefined ? { stores: direct.stores } : {}),
-            },
-            { app: this.app, ...(tenancy.enabled ? { tenancy: true } : {}) },
-          )
-        : undefined;
-
-      // Build any disks declared in `config.disks` (e.g. the bundled `disks.s3()` driver). Each
-      // factory lazily loads its peer (the AWS SDK), so nothing is imported unless an S3 disk is
-      // actually configured.
-      const configuredDisks = await resolveConfiguredDisks(config.disks);
-
-      // Resolve disks from Drive without a hard dependency: import its service lazily. We keep the
-      // module NAMESPACE, never a value read out of it — Drive assigns its manager inside
-      // `app.booted(...)`, which resolves immediately while the app is still booting, so the export
-      // is `undefined` at this point and only the live binding sees the later assignment. The
-      // resolver reads it at the first real disk use and memoizes it (see `createDriveBackedResolver`).
-      //
-      // An app without the Drive provider (no `drive.manager` binding) never imports it: Drive's
-      // service module resolves the binding as it loads, which would fail every media call — even
-      // the store reads the console makes. Such an app can still use `config.disks`.
-      const driveAvailable = this.app.container.hasBinding('drive.manager');
-      const driveService: DriveServiceModule = driveAvailable
-        ? ((await import('@adonisjs/drive/services/main')) as unknown as DriveServiceModule)
-        : { default: undefined };
-      const defaultDisk = config.disk ?? (await this.#resolveDefaultDiskName());
-
-      // A disk named in `config.disks` wins over a Drive disk of the same name; otherwise fall
-      // through to Drive so existing Drive disks keep working unchanged.
-      const resolve = createDriveBackedResolver({
-        driveService,
-        configuredDisks,
-        defaultDisk,
-        driveAvailable,
-      });
-
-      // A standalone app that reads people's own files (an avatar) on a control plane.
-      const accounts = standaloneAccountsOf(config);
-
-      return new MediaManager({
-        defaultDisk,
-        resolve,
-        store,
-        ...(config.topology === 'control-plane' ? { topology: 'control-plane' as const } : {}),
-        ...(accounts !== undefined ? { accounts } : {}),
-        ...(imageProcessor !== undefined ? { imageProcessor } : {}),
-        ...(config.collections !== undefined ? { collections: config.collections } : {}),
-        ...(config.attachmentKeyPrefix !== undefined
-          ? { attachmentKeyPrefix: config.attachmentKeyPrefix }
-          : {}),
-        ...(config.emitDiagnostics !== undefined
-          ? { emitDiagnostics: config.emitDiagnostics }
-          : {}),
-        ...(config.uploads?.mode !== undefined ? { uploadMode: config.uploads.mode } : {}),
-        ...(config.uploads?.partSize !== undefined
-          ? { uploadPartSize: config.uploads.partSize }
-          : {}),
-        ...(config.uploads?.presignTtlSeconds !== undefined
-          ? { uploadPresignTtlSeconds: config.uploads.presignTtlSeconds }
-          : {}),
-        ...(uploadSessions !== undefined ? { uploadSessions } : {}),
-        ...(resumable?.tmpPrefix !== undefined ? { resumableTmpPrefix: resumable.tmpPrefix } : {}),
-        ...(resumable?.sessionTtlSeconds !== undefined
-          ? { resumableSessionTtlSeconds: resumable.sessionTtlSeconds }
-          : {}),
-        ...(directUploadSessions !== undefined ? { directUploadSessions } : {}),
-        // Direct settings fall back to the shared `uploads.*` knobs, so one part size / TTL can
-        // govern both the raw primitives and the session flow.
-        ...((direct?.partSize ?? config.uploads?.partSize)
-          ? { directPartSize: (direct?.partSize ?? config.uploads?.partSize) as number }
-          : {}),
-        ...((direct?.presignTtlSeconds ?? config.uploads?.presignTtlSeconds)
-          ? {
-              directPresignTtlSeconds: (direct?.presignTtlSeconds ??
-                config.uploads?.presignTtlSeconds) as number,
-            }
-          : {}),
-        ...(direct?.sessionTtlSeconds !== undefined
-          ? { directSessionTtlSeconds: direct.sessionTtlSeconds }
-          : {}),
-        // Delivery is config only — no route is mounted for it, deliberately: serving a record is
-        // an authorization decision, so the app owns the route (see `MediaDeliveryHandler`).
-        ...(config.delivery?.mode !== undefined ? { deliveryMode: config.delivery.mode } : {}),
-        ...(config.delivery?.signedTtlSeconds !== undefined
-          ? { deliverySignedTtlSeconds: config.delivery.signedTtlSeconds }
-          : {}),
-        ...(config.delivery?.images !== undefined
-          ? { deliveryImages: config.delivery.images }
-          : {}),
-        ...(config.delivery?.signing !== undefined
-          ? { deliverySigning: config.delivery.signing }
-          : {}),
-        ...(config.delivery?.path !== undefined ? { deliveryPath: config.delivery.path } : {}),
-        ...(config.delivery?.streamPath !== undefined
-          ? { deliveryStreamPath: config.delivery.streamPath }
-          : {}),
-        ...(config.access?.identity !== undefined
-          ? { accessIdentity: config.access.identity }
-          : {}),
-        ...(tenancy.enabled ? { tenancy } : {}),
-      });
+      const config = await this.#resolvedConfig();
+      const options = await this.#buildManagerOptions(config);
+      return new MediaManager({ ...options, configHooks: this.#configHooks });
     });
   }
 
   /**
-   * Mount the media routes once the app has booted (see the comment inside for why). No-ops when
-   * neither the TUS resumable routes nor the direct-upload routes are enabled in config.
+   * Resolve and validate a media config. Without an input it reads `config/media.ts` and resolves it
+   * through `configProvider.resolve` when the file exports a `configProvider` (so the values can come
+   * from a config server / `@adonis-agora/config`); a plain config object keeps working unchanged.
+   * With an input (the direct `media.reload(config)` form) that config is validated as given.
+   *
+   * Runs the library's own `defineConfig`, fills a tenant's `url`/`token`/`partition` from
+   * `@adonis-agora/authkit-client` when configured, and checks the topology in full. Any failure
+   * throws before build/swap, so a reload keeps the previous config serving.
    */
+  async #loadConfig(input?: MediaConfig): Promise<MediaConfig> {
+    let raw: unknown;
+    if (input !== undefined) {
+      raw = input;
+    } else {
+      raw = this.app.config.get<unknown>('media', {});
+      raw = (await configProvider.resolve<unknown>(this.app, raw)) ?? raw;
+    }
+    const defined = defineConfig((raw ?? {}) as MediaConfig);
+    const { config } = await resolveMediaTenant(defined, this.app.container as never);
+    assertMediaTopology(config);
+    return config;
+  }
+
   /**
-   * `config/media.ts`, with a tenant's missing `url`/`token`/`partition` filled in from
-   * `@adonis-agora/authkit-client` (`tenantOf`, detected by shape). Resolved once; throws, naming
-   * both fixes, when a field resolves from neither.
+   * `config/media.ts`, resolved once for the provider's boot-time wiring (web boot checks, routes,
+   * account console, federated console). `MediaManager.reload()` re-resolves the source through
+   * {@link #configHooks} instead of this cached promise.
    */
-  #resolvedConfig(): Promise<{ config: MediaConfig }> {
-    this.#resolvedConfigPromise ??= resolveMediaTenant(
-      this.app.config.get<MediaConfig>('media', {}),
-      this.app.container as never,
-    );
+  #resolvedConfig(): Promise<MediaConfig> {
+    this.#resolvedConfigPromise ??= this.#loadConfig();
     return this.#resolvedConfigPromise;
+  }
+
+  /** Build the config-dependent pieces and options for the {@link MediaManager} from `config`. */
+  async #buildManagerOptions(config: MediaConfig): Promise<MediaManagerOptions> {
+    // A tenant: records, files and conversions live on the control plane.
+    if (config.topology === 'tenant' && config.tenant) return tenantManagerOptions(config);
+
+    // Build the store from config first, so a misconfigured `store` fails fast (before we touch
+    // Drive) rather than silently booting on a non-durable in-memory fallback.
+    // Organizations as tenants: off unless `config/context.ts` (or `tenancy` here) turns it on.
+    const tenancy = resolveMediaTenancy(config.tenancy);
+    const ctx: StoreContext = { app: this.app, ...(tenancy.enabled ? { tenancy: true } : {}) };
+    const store = await resolveStore(config, ctx);
+    const imageProcessor = await this.#resolveImageProcessor(config);
+
+    // Build the resumable (TUS) session store only when `uploads.resumable` is configured, so its
+    // peer (`@adonisjs/lucid`) loads lazily and the resumable subsystem stays fully opt-in.
+    const resumable = config.uploads?.resumable;
+    const uploadSessions: UploadSessionStore | undefined = resumable
+      ? await resolveUploadSessionStore(
+          {
+            ...(resumable.store !== undefined ? { store: resumable.store } : {}),
+            ...(resumable.stores !== undefined ? { stores: resumable.stores } : {}),
+          },
+          { app: this.app, ...(tenancy.enabled ? { tenancy: true } : {}) },
+        )
+      : undefined;
+
+    // Same lazy, opt-in construction for the session-backed direct upload store. It may share
+    // the resumable store's Lucid tables, but each subsystem owns its store INSTANCE so enabling
+    // one never implies the other.
+    const direct = config.uploads?.direct;
+    const directUploadSessions: UploadSessionStore | undefined = direct
+      ? await resolveUploadSessionStore(
+          {
+            ...(direct.store !== undefined ? { store: direct.store } : {}),
+            ...(direct.stores !== undefined ? { stores: direct.stores } : {}),
+          },
+          { app: this.app, ...(tenancy.enabled ? { tenancy: true } : {}) },
+        )
+      : undefined;
+
+    // Build any disks declared in `config.disks` (e.g. the bundled `disks.s3()` driver). Each
+    // factory lazily loads its peer (the AWS SDK), so nothing is imported unless an S3 disk is
+    // actually configured.
+    const configuredDisks = await resolveConfiguredDisks(config.disks);
+
+    // Resolve disks from Drive without a hard dependency: import its service lazily. We keep the
+    // module NAMESPACE, never a value read out of it — Drive assigns its manager inside
+    // `app.booted(...)`, which resolves immediately while the app is still booting, so the export
+    // is `undefined` at this point and only the live binding sees the later assignment. The
+    // resolver reads it at the first real disk use and memoizes it (see `createDriveBackedResolver`).
+    //
+    // An app without the Drive provider (no `drive.manager` binding) never imports it: Drive's
+    // service module resolves the binding as it loads, which would fail every media call — even
+    // the store reads the console makes. Such an app can still use `config.disks`.
+    const driveAvailable = this.app.container.hasBinding('drive.manager');
+    const driveService: DriveServiceModule = driveAvailable
+      ? ((await import('@adonisjs/drive/services/main')) as unknown as DriveServiceModule)
+      : { default: undefined };
+    const defaultDisk = config.disk ?? (await this.#resolveDefaultDiskName());
+
+    // A disk named in `config.disks` wins over a Drive disk of the same name; otherwise fall
+    // through to Drive so existing Drive disks keep working unchanged.
+    const resolve = createDriveBackedResolver({
+      driveService,
+      configuredDisks,
+      defaultDisk,
+      driveAvailable,
+    });
+
+    // A standalone app that reads people's own files (an avatar) on a control plane.
+    const accounts = standaloneAccountsOf(config);
+
+    return {
+      defaultDisk,
+      resolve,
+      store,
+      ...(config.topology === 'control-plane' ? { topology: 'control-plane' as const } : {}),
+      ...(accounts !== undefined ? { accounts } : {}),
+      ...(imageProcessor !== undefined ? { imageProcessor } : {}),
+      ...(config.collections !== undefined ? { collections: config.collections } : {}),
+      ...(config.attachmentKeyPrefix !== undefined
+        ? { attachmentKeyPrefix: config.attachmentKeyPrefix }
+        : {}),
+      ...(config.emitDiagnostics !== undefined ? { emitDiagnostics: config.emitDiagnostics } : {}),
+      ...(config.uploads?.mode !== undefined ? { uploadMode: config.uploads.mode } : {}),
+      ...(config.uploads?.partSize !== undefined
+        ? { uploadPartSize: config.uploads.partSize }
+        : {}),
+      ...(config.uploads?.presignTtlSeconds !== undefined
+        ? { uploadPresignTtlSeconds: config.uploads.presignTtlSeconds }
+        : {}),
+      ...(uploadSessions !== undefined ? { uploadSessions } : {}),
+      ...(resumable?.tmpPrefix !== undefined ? { resumableTmpPrefix: resumable.tmpPrefix } : {}),
+      ...(resumable?.sessionTtlSeconds !== undefined
+        ? { resumableSessionTtlSeconds: resumable.sessionTtlSeconds }
+        : {}),
+      ...(directUploadSessions !== undefined ? { directUploadSessions } : {}),
+      // Direct settings fall back to the shared `uploads.*` knobs, so one part size / TTL can
+      // govern both the raw primitives and the session flow.
+      ...((direct?.partSize ?? config.uploads?.partSize)
+        ? { directPartSize: (direct?.partSize ?? config.uploads?.partSize) as number }
+        : {}),
+      ...((direct?.presignTtlSeconds ?? config.uploads?.presignTtlSeconds)
+        ? {
+            directPresignTtlSeconds: (direct?.presignTtlSeconds ??
+              config.uploads?.presignTtlSeconds) as number,
+          }
+        : {}),
+      ...(direct?.sessionTtlSeconds !== undefined
+        ? { directSessionTtlSeconds: direct.sessionTtlSeconds }
+        : {}),
+      // Delivery is config only — no route is mounted for it, deliberately: serving a record is
+      // an authorization decision, so the app owns the route (see `MediaDeliveryHandler`).
+      ...(config.delivery?.mode !== undefined ? { deliveryMode: config.delivery.mode } : {}),
+      ...(config.delivery?.signedTtlSeconds !== undefined
+        ? { deliverySignedTtlSeconds: config.delivery.signedTtlSeconds }
+        : {}),
+      ...(config.delivery?.images !== undefined ? { deliveryImages: config.delivery.images } : {}),
+      ...(config.delivery?.signing !== undefined
+        ? { deliverySigning: config.delivery.signing }
+        : {}),
+      ...(config.delivery?.path !== undefined ? { deliveryPath: config.delivery.path } : {}),
+      ...(config.delivery?.streamPath !== undefined
+        ? { deliveryStreamPath: config.delivery.streamPath }
+        : {}),
+      ...(config.access?.identity !== undefined ? { accessIdentity: config.access.identity } : {}),
+      ...(tenancy.enabled ? { tenancy } : {}),
+    };
   }
 
   async boot() {
     this.#resolvedAppKey = await appKeyOf(this.app);
+    const config = await this.#resolvedConfig();
     // A tenant whose url/token/partition resolve from neither config/media.ts nor authkit-client
     // fails the boot of a web process here, naming both fixes. An ace command never fails for it.
-    if (
-      this.app.config.get<MediaConfig>('media', {}).topology === 'tenant' &&
-      this.app.getEnvironment?.() === 'web'
-    ) {
+    if (config.topology === 'tenant' && this.app.getEnvironment?.() === 'web') {
       await this.#resolvedConfig();
     }
     // A federated console this app cannot authenticate fails the boot here, in web processes (where
     // the channel starts), saying what to add. Never in `ready()`: the HTTP server is listening then.
-    const consoleCommands = this.app.config.get<MediaConfig>('media', {}).consoleCommands;
+    const consoleCommands = config.consoleCommands;
     if (consoleCommands && this.app.getEnvironment?.() === 'web') await this.#consoleAuth();
 
     // Route registration can't happen synchronously in `boot()`: at this point in the AdonisJS
@@ -286,7 +310,7 @@ export default class MediaProvider {
     // `node ace agora:doctor` reads these after boot (registered from `boot()`, which Adonis awaits).
     await registerDoctorChecks(this.app.container as never, mediaDoctorChecks).catch(() => {});
     // `media.db-schema` only when a Lucid store sets `schema`: without one, no new doctor line.
-    if (hasConfiguredSchema(this.app.config.get<MediaConfig | undefined>('media', undefined))) {
+    if (hasConfiguredSchema(config)) {
       await registerDoctorChecks(this.app.container as never, [dbSchemaDoctorCheck]).catch(
         () => {},
       );
@@ -302,7 +326,7 @@ export default class MediaProvider {
 
     await this.app.booted(async () => {
       const router = await this.app.container.make('router');
-      this.#registerRoutes(router);
+      await this.#registerRoutes(router);
     });
   }
 
@@ -312,7 +336,7 @@ export default class MediaProvider {
    * answers. A connection that cannot claim a command (no `SET NX`) answers nothing, and says so.
    */
   async ready() {
-    const config = this.app.config.get<MediaConfig>('media', {});
+    const config = await this.#resolvedConfig();
     const options = config.consoleCommands;
     if (!options || this.app.getEnvironment() !== 'web') return;
     const log = async (level: 'info' | 'warn' | 'error', line: string) => {
@@ -406,7 +430,7 @@ export default class MediaProvider {
     siblings: ConsoleSiblings;
   }> {
     this.#consoleAuthOnce ??= (async () => {
-      const config = this.app.config.get<MediaConfig>('media', {});
+      const config = await this.#resolvedConfig();
       const siblings = await consoleSiblingsOf(this.app.container as never);
       const auth = resolveAppConsoleAuth({
         options: config.consoleCommands!,
@@ -431,8 +455,8 @@ export default class MediaProvider {
   }
 
   /** The `accountConsole` options when the page is configured (at least one collection). */
-  #accountConsole(): MediaAccountConsoleOptions | undefined {
-    const options = this.app.config.get<MediaConfig>('media', {}).accountConsole;
+  #accountConsole(config: MediaConfig): MediaAccountConsoleOptions | undefined {
+    const options = config.accountConsole;
     if (!options || accountCollections(options).length === 0) return undefined;
     return options;
   }
@@ -446,10 +470,11 @@ export default class MediaProvider {
   #resolvedAppKey: string | undefined;
 
   async #registerAccountPages(): Promise<void> {
-    const options = this.#accountConsole();
+    const config = await this.#resolvedConfig();
+    const options = this.#accountConsole(config);
     if (!options) return;
     // Outside the `try`: a production app with no secret must fail its boot, not just warn.
-    const secret = this.#uploadSecret("accountConsole's upload tickets");
+    const secret = this.#uploadSecret("accountConsole's upload tickets", config);
     const container = this.app.container as unknown as {
       hasBinding(key: string): boolean;
       make(key: string): Promise<unknown>;
@@ -485,11 +510,11 @@ export default class MediaProvider {
    * `/media/account`): `GET /upload.js` and `POST /uploads` (authorized by the page's signed
    * ticket). With `publicUrl` (pages shown by an IdP in another app) the endpoint answers CORS.
    */
-  #mountAccountRoutes(router: HttpRouterService): void {
-    const options = this.#accountConsole();
+  #mountAccountRoutes(router: HttpRouterService, config: MediaConfig): void {
+    const options = this.#accountConsole(config);
     if (!options || !accountCollections(options).some((c) => c.upload !== false)) return;
     const base = accountPath(options);
-    const secret = this.#uploadSecret("accountConsole's upload tickets");
+    const secret = this.#uploadSecret("accountConsole's upload tickets", config);
     const remote = options.publicUrl !== undefined;
     const cors = (ctx: HttpContext) => {
       if (!remote) return;
@@ -596,10 +621,10 @@ export default class MediaProvider {
    * - `DELETE /direct/:uploadId`                   → abort the upload
    * - `PUT    /proxy`                              → stream bytes through the app (proxy mode)
    */
-  #registerRoutes(router: HttpRouterService) {
-    const config = this.app.config.get<MediaConfig>('media', {});
+  async #registerRoutes(router: HttpRouterService): Promise<void> {
+    const config = await this.#resolvedConfig();
     this.#mountControlPlane(router, config);
-    this.#mountAccountRoutes(router);
+    this.#mountAccountRoutes(router, config);
     this.#mountTusRoutes(router, config);
     this.#mountDirectSessionRoutes(router, config);
 
@@ -609,7 +634,7 @@ export default class MediaProvider {
 
     const prefix = (routes.prefix ?? '/media/uploads').replace(/\/+$/, '');
     const manager = () => this.app.container.make(MediaManager);
-    const uploadSecret = this.#uploadSecret("uploads.routes' upload tokens");
+    const uploadSecret = this.#uploadSecret("uploads.routes' upload tokens", config);
     const secret = () => uploadSecret;
     const keyFor =
       routes.keyFor ?? ((fileName: string, token: string) => `uploads/${token}/${fileName}`);
@@ -803,13 +828,16 @@ export default class MediaProvider {
     const maxSize = resumable.routes.maxSize;
     const collection = resumable.routes.collection;
 
-    // Build the TUS handler once, on first request, from the resolved MediaManager singleton.
+    // Build the TUS handler once, on first request, from the resolved MediaManager singleton, and
+    // rebuild it if that manager was reloaded (`resumable` is replaced on `media.reload()`).
     let handler: TusUploadHandler | undefined;
+    let handlerResumable: unknown;
     const getHandler = async (): Promise<TusUploadHandler> => {
-      if (!handler) {
-        const media = await this.app.container.make(MediaManager);
+      const media = await this.app.container.make(MediaManager);
+      const resumable = media.resumable;
+      if (!handler || handlerResumable !== resumable) {
         handler = new TusUploadHandler({
-          manager: media.resumable,
+          manager: resumable,
           disk: routeDisk ?? media.storage.defaultDisk,
           basePath: prefix,
           // The collection's `acceptsMimeTypes` is read from the manager's registry, never restated
@@ -818,6 +846,7 @@ export default class MediaProvider {
           ...(collection !== undefined ? { collection } : {}),
           ...(maxSize !== undefined ? { maxSize } : {}),
         });
+        handlerResumable = resumable;
       }
       return handler;
     };
@@ -885,8 +914,8 @@ export default class MediaProvider {
    * at boot naming both; elsewhere a per-process key is used, with a warning (a credential then
    * fails on another process). `what` names the credential in those messages.
    */
-  #uploadSecret(what: string): string {
-    const explicit = this.app.config.get<MediaConfig>('media', {}).uploads?.secret;
+  #uploadSecret(what: string, config: MediaConfig): string {
+    const explicit = config.uploads?.secret;
     const raw = typeof explicit === 'string' ? explicit : explicit?.release?.();
     if (typeof raw === 'string' && raw !== '') {
       if (raw.length < 16) {
@@ -938,22 +967,29 @@ export default class MediaProvider {
     const policyThunk = direct.routes.policy;
     const routeMiddleware = this.#guardUploadRoutes('uploads.direct.routes', direct.routes);
 
-    // Build the handler once, on first request, from the resolved MediaManager singleton. The
+    // Build the handler once, on first request, from the resolved MediaManager singleton, and
+    // rebuild it if that manager was reloaded (`direct` is replaced on `media.reload()`). The
     // policy (when configured) is lazy-imported here too, so its module loads only if the routes
-    // actually serve a request. `adopt` wires the policy's `complete` path onto the library.
+    // actually serve a request, and is resolved once. `adopt` wires the policy's `complete` path
+    // onto the library.
     let handler: DirectUploadHandler | undefined;
+    let handlerDirect: unknown;
+    let policyPromise: Promise<DirectUploadPolicy<unknown, unknown> | undefined> | undefined;
     const getHandler = async (): Promise<DirectUploadHandler> => {
-      if (!handler) {
-        const media = await this.app.container.make(MediaManager);
-        const policy = await this.#resolveDirectUploadPolicy(policyThunk);
+      const media = await this.app.container.make(MediaManager);
+      const direct = media.direct;
+      if (!handler || handlerDirect !== direct) {
+        policyPromise ??= this.#resolveDirectUploadPolicy(policyThunk);
+        const policy = await policyPromise;
         handler = new DirectUploadHandler({
-          manager: media.direct,
+          manager: direct,
           adopt: media.completeDirectUploadToLibrary.bind(media),
           ...(routeDisk !== undefined ? { disk: routeDisk } : {}),
           ...(collection !== undefined ? { collection } : {}),
           ...(maxSize !== undefined ? { maxSize } : {}),
           ...(policy !== undefined ? { policy } : {}),
         });
+        handlerDirect = direct;
       }
       return handler;
     };
@@ -1060,8 +1096,9 @@ export default class MediaProvider {
    */
   async #describeStack(): Promise<void> {
     try {
-      const config = this.app.config.get<MediaConfig | undefined>('media', undefined);
-      if (config === null || typeof config !== 'object') return;
+      const raw = this.app.config.get<unknown>('media', undefined);
+      if (raw === null || typeof raw !== 'object') return;
+      const config = await this.#resolvedConfig();
       const database = this.app.config.get<
         { connection?: string; connections?: Record<string, { client?: string }> } | undefined
       >('database', undefined);
