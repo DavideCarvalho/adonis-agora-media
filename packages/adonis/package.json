@@ -198,7 +198,7 @@
     "@adonisjs/drive": "4.0.0",
     "@adonisjs/lucid": "22.5.1",
     "@aws-sdk/client-s3": "3.1190.0",
-    "@mediabunny/server": "1.66.7",
+    "@mediabunny/server": "1.66.8",
     "@smithy/util-stream": "4.8.2",
     "@tanstack/intent": "0.5.7",
     "@types/better-sqlite3": "9.6.0",
