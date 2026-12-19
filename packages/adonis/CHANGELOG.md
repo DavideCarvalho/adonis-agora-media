@@ -1,5 +1,11 @@
 # @adonis-agora/media
 
+## 1.2.0
+
+### Minor Changes
+
+- [#437](https://github.com/DavideCarvalho/adonis-agora-media/pull/437) [`beb2f02`](https://github.com/DavideCarvalho/adonis-agora-media/commit/beb2f02714f6eae3ae64c2753700b6c3c63a2fba) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Support `configProvider` resolution and live config reload on the main singleton (`reload(nextConfig?)`), with validation, atomic swap, rollback to the previous config on failure, and boot-only field guards.
+
 ## 1.1.2
 
 ### Patch Changes
