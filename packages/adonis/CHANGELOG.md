@@ -1,5 +1,11 @@
 # @adonis-agora/media
 
+## 1.2.1
+
+### Patch Changes
+
+- [#439](https://github.com/DavideCarvalho/adonis-agora-media/pull/439) [`71eea5b`](https://github.com/DavideCarvalho/adonis-agora-media/commit/71eea5b96fb046a1364a3423209091036e18ba6c) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Resolve configProviders in console/doctor reads: `config/media.ts`, `config/media_dashboard.ts` and `config/drive.ts` exported as a `configProvider` are resolved before the console service builds its settings and before the doctor checks run.
+
 ## 1.2.0
 
 ### Minor Changes
