@@ -278,7 +278,7 @@ importers:
         version: 3.1190.0
       '@mediabunny/server':
         specifier: 1.66.8
-        version: 1.66.8(mediabunny@1.66.7)
+        version: 1.66.8(mediabunny@1.66.8)
       '@smithy/util-stream':
         specifier: 4.8.2
         version: 4.8.2
@@ -304,8 +304,8 @@ importers:
         specifier: 3.7.2
         version: 3.7.2
       mediabunny:
-        specifier: 1.66.7
-        version: 1.66.7
+        specifier: 1.66.8
+        version: 1.66.8
       mysql2:
         specifier: 3.24.6
         version: 3.24.6(@types/node@26.6.12)
@@ -3728,8 +3728,8 @@ packages:
     resolution: {integrity: sha512-yz3xRaG20c6/BOzvYoDaGtPmGscs7YivItZEEqe6GbwNfHuxu9YNmvnEkMzKldAGY4/80pRcQRZSEnhquk9XuQ==}
     engines: {node: '>= 0.8'}
 
-  mediabunny@1.66.7:
-    resolution: {integrity: sha512-5/3j+YXAq0/SfF8jkaCNC9GMoukCGe/hPZxlzGYDubp275Tn3SE8OqfvcESXc5eWCEMBISYz8rSDXCUzfjEJiA==}
+  mediabunny@1.66.8:
+    resolution: {integrity: sha512-/1FZuI/nWLOxvDSNTyTh5dYaVenQvAzfBm3c+jkVCiaPeuR1rSoEKS5plM8l8cJxp2TLD3BhNNtYVp4lHkh4Og==}
 
   merge2@1.4.1:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
@@ -5810,15 +5810,15 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@mediabunny/prores@1.66.8(mediabunny@1.66.7)':
+  '@mediabunny/prores@1.66.8(mediabunny@1.66.8)':
     dependencies:
-      mediabunny: 1.66.7
+      mediabunny: 1.66.8
       turbores: 1.2.7
 
-  '@mediabunny/server@1.66.8(mediabunny@1.66.7)':
+  '@mediabunny/server@1.66.8(mediabunny@1.66.8)':
     dependencies:
-      '@mediabunny/prores': 1.66.8(mediabunny@1.66.7)
-      mediabunny: 1.66.7
+      '@mediabunny/prores': 1.66.8(mediabunny@1.66.8)
+      mediabunny: 1.66.8
       node-av: 6.2.0
     transitivePeerDependencies:
       - werift
@@ -7720,7 +7720,7 @@ snapshots:
 
   media-typer@1.1.1: {}
 
-  mediabunny@1.66.7:
+  mediabunny@1.66.8:
     dependencies:
       '@types/dom-mediacapture-transform': 0.1.12
       '@types/dom-webcodecs': 0.1.13
