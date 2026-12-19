@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { configProvider } from '@adonisjs/core';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { MediaDisksList } from '../../commands/console_disks.js';
 import {
@@ -290,6 +291,33 @@ describe('media console commands', () => {
       });
       const table = await run(w, MediaDisksList, []);
       expect(table.output).toContain('s3');
+    });
+
+    it('resolves configProvider-backed media and media_dashboard config', async () => {
+      const w = await world();
+      current = { world: w, tenancy: false };
+      kernel.app.config.set(
+        'media',
+        configProvider.create(async () => ({ disk: 's3' })),
+      );
+      kernel.app.config.set(
+        'media_dashboard',
+        configProvider.create(async () => ({ actions: true })),
+      );
+      try {
+        kernel.ui.logger.flushLogs();
+        const cmd = await kernel.create(MediaDisksList, ['--json']);
+        await cmd.exec();
+        const output = cmd.ui.logger
+          .getLogs()
+          .map((log) => log.message)
+          .join('\n');
+        expect(cmd.exitCode ?? 0).toBe(0);
+        expect(JSON.parse(output).data[0]?.name).toBe('s3');
+      } finally {
+        kernel.app.config.set('media', { disk: 's3' });
+        kernel.app.config.set('media_dashboard', { actions: true });
+      }
     });
   });
 

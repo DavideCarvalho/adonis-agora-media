@@ -391,7 +391,7 @@ export default class MediaProvider {
         prefix: options.prefix,
         ...auth.channel,
       });
-      const settings = readConsoleServiceConfig(this.app.config);
+      const settings = await readConsoleServiceConfig(this.app);
       const handler = mediaConsoleCommandHandler({
         partition: auth.partition,
         actions: options.actions === true,

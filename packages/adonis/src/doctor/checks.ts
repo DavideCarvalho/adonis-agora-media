@@ -1,6 +1,7 @@
 import type { ApplicationService } from '@adonisjs/core/types';
 import { accountCollections } from '../account_console/extension.js';
 import { resolveMediaTenancy } from '../agora/tenancy.js';
+import { resolveAppConfig } from '../app_config.js';
 import { assertMediaTopology, type MediaConfig } from '../define_config.js';
 import {
   ConsoleAuthConfigError,
@@ -28,6 +29,52 @@ import type { AgoraDoctorCheck, AgoraDoctorResult } from './agora_doctor.js';
 const DOCS = 'https://davidecarvalho.github.io/agora/docs/media';
 
 type AnyConfig = Record<string, unknown>;
+
+type ConfigRead<T> = { value: T } | { failed: AgoraDoctorResult };
+
+/** Resolve `config/media.ts` for a doctor check, reporting a throwing provider instead of absence. */
+async function readMediaConfigForCheck(
+  app: ApplicationService,
+): Promise<ConfigRead<MediaConfig | undefined>> {
+  try {
+    return { value: await resolveAppConfig<MediaConfig | undefined>(app, 'media', undefined) };
+  } catch (error) {
+    return {
+      failed: {
+        status: 'error',
+        message: `config/media.ts could not be resolved: ${errorMessage(error)}.`,
+        fix: 'Check the configProvider in config/media.ts: it threw while resolving.',
+      },
+    };
+  }
+}
+
+/** Resolve `config/media_dashboard.ts` for a doctor check, reporting a throwing provider. */
+async function readDashboardConfigForCheck(
+  app: ApplicationService,
+): Promise<ConfigRead<AnyConfig | undefined>> {
+  try {
+    return {
+      value: await resolveAppConfig<AnyConfig | undefined>(app, 'media_dashboard', undefined),
+    };
+  } catch (error) {
+    return {
+      failed: {
+        status: 'error',
+        message: `config/media_dashboard.ts could not be resolved: ${errorMessage(error)}.`,
+        fix: 'Check the configProvider in config/media_dashboard.ts: it threw while resolving.',
+      },
+    };
+  }
+}
+
+function configResolutionFailure(error: unknown): AgoraDoctorResult {
+  return {
+    status: 'error',
+    message: `config/media.ts or config/media_dashboard.ts could not be resolved: ${errorMessage(error)}.`,
+    fix: 'Check the configProvider in config/media.ts and config/media_dashboard.ts: it threw while resolving.',
+  };
+}
 
 /** Drive's disks as boot resolves them: the default name and the service names. */
 export interface DriveDisks {
@@ -178,7 +225,9 @@ export function checkAccountConsole(media: MediaConfig | undefined): AgoraDoctor
 
 /** `media.tenancy-schema` (deep): with tenancy on, the Lucid store has its `tenant_id` column. */
 export async function checkTenancySchema(app: ApplicationService): Promise<AgoraDoctorResult> {
-  const media = app.config.get<MediaConfig | undefined>('media', undefined);
+  const read = await readMediaConfigForCheck(app);
+  if ('failed' in read) return read.failed;
+  const media = read.value;
   if (media === undefined) return { status: 'skip', message: 'config/media.ts is not present.' };
   if (!resolveMediaTenancy(media.tenancy).enabled) {
     return { status: 'skip', message: 'Tenancy is off for media.' };
@@ -210,7 +259,9 @@ interface UpdatedAtProbe {
  * `updated_at` column. Without it the store still works, but sessions show no "Updated" time.
  */
 export async function checkTimestampsSchema(app: ApplicationService): Promise<AgoraDoctorResult> {
-  const media = app.config.get<MediaConfig | undefined>('media', undefined);
+  const read = await readMediaConfigForCheck(app);
+  if ('failed' in read) return read.failed;
+  const media = read.value;
   if (media === undefined) return { status: 'skip', message: 'config/media.ts is not present.' };
   const { resolveUploadSessionStore } = await import('../upload_sessions/factory.js');
   const tenancy = resolveMediaTenancy(media.tenancy).enabled ? { tenancy: true } : {};
@@ -308,7 +359,9 @@ export async function checkStoreSchema(
  * instances from the config; they query only when inspected.
  */
 export async function checkDbSchema(app: ApplicationService): Promise<AgoraDoctorResult[]> {
-  const media = app.config.get<MediaConfig | undefined>('media', undefined);
+  const read = await readMediaConfigForCheck(app);
+  if ('failed' in read) return [read.failed];
+  const media = read.value;
   if (media === undefined) return [];
   const { resolveStore } = await import('../stores/factory.js');
   const { resolveUploadSessionStore } = await import('../upload_sessions/factory.js');
@@ -526,9 +579,17 @@ const CONSOLE_DOCS = `${DOCS}/dashboard/federated-console#authenticating-the-con
 type DoctorApp = Pick<ApplicationService, 'config'> & { container: unknown };
 
 /** The federated console's config of this app: its `consoleCommands` and its `apps` entries. */
-function federationOf(app: DoctorApp) {
-  const media = app.config.get<MediaConfig | undefined>('media', undefined);
-  const dashboard = app.config.get<AnyConfig | undefined>('media_dashboard', undefined);
+async function federationOf(app: DoctorApp) {
+  const media = await resolveAppConfig<MediaConfig | undefined>(
+    app as ApplicationService,
+    'media',
+    undefined,
+  );
+  const dashboard = await resolveAppConfig<AnyConfig | undefined>(
+    app as ApplicationService,
+    'media_dashboard',
+    undefined,
+  );
   const apps = Object.entries((dashboard?.apps ?? {}) as Record<string, AnyConfig>).filter(
     ([, entry]) => entry && typeof entry === 'object' && 'controlPlane' in entry,
   );
@@ -542,7 +603,7 @@ async function siblingsFor(app: DoctorApp, given?: ConsoleSiblings): Promise<Con
 }
 
 async function appSideAuth(app: DoctorApp, siblings: ConsoleSiblings) {
-  const { media, consoleCommands } = federationOf(app);
+  const { media, consoleCommands } = await federationOf(app);
   return resolveAppConsoleAuth({
     options: consoleCommands!,
     controlPlaneVerifyTenant: media?.topology === 'control-plane' ? media.verifyTenant : undefined,
@@ -562,7 +623,13 @@ export async function checkConsoleCommands(
   app: DoctorApp,
   options: { siblings?: ConsoleSiblings } = {},
 ): Promise<AgoraDoctorResult[]> {
-  const { consoleCommands, apps } = federationOf(app);
+  let federation: Awaited<ReturnType<typeof federationOf>>;
+  try {
+    federation = await federationOf(app);
+  } catch (error) {
+    return [configResolutionFailure(error)];
+  }
+  const { consoleCommands, apps } = federation;
   if (!consoleCommands && apps.length === 0) {
     return [{ status: 'skip', message: 'No federated media console (consoleCommands, apps).' }];
   }
@@ -642,7 +709,13 @@ export async function checkConsoleCommandsKey(
   app: DoctorApp,
   options: { siblings?: ConsoleSiblings } = {},
 ): Promise<AgoraDoctorResult[]> {
-  const { consoleCommands, apps } = federationOf(app);
+  let federation: Awaited<ReturnType<typeof federationOf>>;
+  try {
+    federation = await federationOf(app);
+  } catch (error) {
+    return [configResolutionFailure(error)];
+  }
+  const { consoleCommands, apps } = federation;
   if (!consoleCommands && apps.length === 0) {
     return [{ status: 'skip', message: 'No federated media console (consoleCommands, apps).' }];
   }
@@ -802,27 +875,31 @@ export const mediaDoctorChecks: AgoraDoctorCheck[] = [
     id: 'media.disks',
     lib: 'media',
     title: 'Disks exist',
-    run: async (app) =>
-      checkDisks(
-        app.config.get<MediaConfig | undefined>('media', undefined),
-        await resolveDriveDisks(app),
-      ),
+    run: async (app) => {
+      const read = await readMediaConfigForCheck(app);
+      if ('failed' in read) return read.failed;
+      return checkDisks(read.value, await resolveDriveDisks(app));
+    },
   },
   {
     id: 'media.console-gate',
     lib: 'media',
     title: 'Console access in production',
-    run: (app) =>
-      checkConsoleGate(
-        app.config.get<AnyConfig | undefined>('media_dashboard', undefined),
-        app.inProduction === true,
-      ),
+    run: async (app) => {
+      const read = await readDashboardConfigForCheck(app);
+      if ('failed' in read) return read.failed;
+      return checkConsoleGate(read.value, app.inProduction === true);
+    },
   },
   {
     id: 'media.account-console',
     lib: 'media',
     title: 'Account console collections',
-    run: (app) => checkAccountConsole(app.config.get<MediaConfig | undefined>('media', undefined)),
+    run: async (app) => {
+      const read = await readMediaConfigForCheck(app);
+      if ('failed' in read) return read.failed;
+      return checkAccountConsole(read.value);
+    },
   },
   {
     id: 'media.tenancy-schema',
@@ -842,21 +919,24 @@ export const mediaDoctorChecks: AgoraDoctorCheck[] = [
     id: 'media.topology',
     lib: 'media',
     title: 'Topology',
-    run: (app) =>
-      checkTopology(
-        app.config.get<MediaConfig | undefined>('media', undefined),
-        app.container as never,
-      ),
+    run: async (app) => {
+      const read = await readMediaConfigForCheck(app);
+      if ('failed' in read) return read.failed;
+      return checkTopology(read.value, app.container as never);
+    },
   },
   {
     id: 'media.control-plane',
     lib: 'media',
     title: 'Control plane reachable and token accepted',
     cost: 'deep',
-    run: (app) =>
-      checkControlPlane(app.config.get<MediaConfig | undefined>('media', undefined), {
+    run: async (app) => {
+      const read = await readMediaConfigForCheck(app);
+      if ('failed' in read) return read.failed;
+      return checkControlPlane(read.value, {
         container: app.container as never,
-      }),
+      });
+    },
   },
   {
     id: 'media.console-commands',
