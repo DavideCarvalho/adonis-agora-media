@@ -147,6 +147,8 @@ export function buildPartitionConsoleService(
   const library = manager.controlPlaneLibrary(partition);
   const view: MediaManagerLike = {
     storage: manager.storage,
+    // `library.delete`, below, publishes the deletion itself.
+    emitDiagnostics: false,
     hasResumable: false,
     resumable: {
       list: async () => [],

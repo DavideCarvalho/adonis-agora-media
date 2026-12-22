@@ -378,6 +378,7 @@ describe('console tenant scope', () => {
     await expect(svc.objects('fs', { prefix: 't/globex/' })).rejects.toThrow('not found');
     await expect(svc.remove({ disk: 'fs', keys: ['t/globex/x'] })).rejects.toThrow('not found');
     await expect(svc.objectMeta('fs', 't/acme/y')).resolves.toMatchObject({ key: 't/acme/y' });
+    expect(scopedManager({ ...manager, emitDiagnostics: false }, ids).emitDiagnostics).toBe(false);
     const none = new DashboardService(scopedManager(manager, []), {
       diskNames: ['fs'],
       actions: false,

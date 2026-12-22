@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { RedisConsoleChannel } from '../../src/federation/redis_channel.js';
 import { MediaManager } from '../../src/media_manager.js';
 import type { MediaRecord } from '../../src/media_record.js';
@@ -560,10 +560,21 @@ describe('MediaDashboardProvider â€” control-plane apps (a media control planeâ€
     const root = await call('GET /objects', { app: 'entre-textos', disk: 'fs' });
     expect(JSON.stringify(root.body)).toContain('entre-textos/');
     expect(JSON.stringify(root.body)).not.toContain('eduliberta');
-    // The actions run here: the record goes, with its file.
+    // The actions run here: the record goes, with its file, and is announced once.
+    const slot = globalThis as Record<symbol, unknown>;
+    const emit = Symbol.for('@agora/diagnostics:emit');
+    const events: unknown[][] = [];
+    const before = slot[emit];
+    slot[emit] = (...args: unknown[]) => events.push(args);
+    onTestFinished(() => {
+      slot[emit] = before;
+    });
     expect(
       (await call('POST /media-record/delete', { app: 'entre-textos', id: hub.et.id })).status,
     ).toBe(204);
+    expect(events.filter(([, event]) => event === 'delete')).toEqual([
+      ['media', 'delete', expect.objectContaining({ id: hub.et.id })],
+    ]);
     expect(await hub.store.find(hub.et.id)).toBeNull();
     expect(hub.disk.files.has(hub.et.path)).toBe(false);
     // Read-only where the entry says so.
