@@ -105,6 +105,10 @@ For the full walkthrough — including the optional `for(owner)` binding and col
 - **A testing kit.** In-memory doubles for all three SPIs (`InMemoryMediaStore`, `InMemoryDisk`, `FakeImageProcessor`) so you can exercise the library with no disk, database, or sharp.
 - **Structural diagnostics.** Lifecycle events on `agora:media:*` via a global slot, captured automatically by [Telescope](/docs/telescope) when present — and an inert no-op when it isn't.
 
+## With an AI agent
+
+[`@adonis-agora/agent`](/docs/agent) can remember what files say and keep them here, as media rows, with [`memoryFiles.media()`](/docs/agent/memory/integrations#remembering-files). Add [`memorySources.media()`](/docs/agent/memory/sources#files-deleted-from-the-media-library), and deleting a file with `library.delete` also deletes what the agent learned from it. That needs [`@adonis-agora/diagnostics`](/docs/diagnostics).
+
 ## Where to go next
 
 <Cards>
