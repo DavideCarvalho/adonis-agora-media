@@ -41,6 +41,8 @@ export default class extends BaseSchema {
       table.index(['owner_type', 'owner_id', 'collection'], 'media_owner_collection_idx')
       table.index(['created_at', 'id'], 'media_created_idx')
       table.index(['collection', 'created_at', 'id'], 'media_collection_created_idx')
+      table.index(['owner_type', 'owner_id', 'created_at', 'id'], 'media_owner_created_idx')
+      table.index(['owner_type', 'owner_id', 'collection', 'order'], 'media_owner_order_idx')
     })
   }
 
