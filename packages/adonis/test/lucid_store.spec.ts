@@ -187,4 +187,44 @@ describe('LucidMediaStore (sqlite, real migration)', () => {
     // Order is reset to 0 since the collection is empty after the replace.
     expect(second.order).toBe(0);
   });
+
+  it('caches find by default, serves copies, and is invalidated by save/delete/clearCache', async () => {
+    await store.save(record({ id: 'a', name: 'first' }));
+    const found = await store.find('a');
+    expect(found?.name).toBe('first');
+
+    // Mutating the returned copy must not corrupt the cache.
+    found!.name = 'mutated';
+    expect((await store.find('a'))?.name).toBe('first');
+
+    // An out-of-band write is invisible until the cache is cleared or the entry expires.
+    await db.from('media').where('id', 'a').update({ name: 'external' });
+    expect((await store.find('a'))?.name).toBe('first');
+    store.clearCache();
+    expect((await store.find('a'))?.name).toBe('external');
+
+    // A save through the store updates the cached entry immediately.
+    await store.save(record({ id: 'a', name: 'saved' }));
+    expect((await store.find('a'))?.name).toBe('saved');
+
+    // A delete evicts it.
+    await store.delete('a');
+    expect(await store.find('a')).toBeNull();
+  });
+
+  it('cache: false restores uncached reads, and maxEntries evicts the least recently used', async () => {
+    const uncached = new LucidMediaStore(db, { cache: false });
+    await uncached.save(record({ id: 'u', name: 'first' }));
+    await db.from('media').where('id', 'u').update({ name: 'external' });
+    expect((await uncached.find('u'))?.name).toBe('external');
+
+    const bounded = new LucidMediaStore(db, { cache: { maxEntries: 2, ttlMs: 60_000 } });
+    await bounded.save(record({ id: 'one', name: 'one' }));
+    await bounded.save(record({ id: 'two', name: 'two' }));
+    await bounded.find('one');
+    await bounded.save(record({ id: 'three', name: 'three' }));
+    // Saving a third entry evicts 'two' (least recently used after 'one' was touched).
+    await db.from('media').where('id', 'two').update({ name: 'external' });
+    expect((await bounded.find('two'))?.name).toBe('external');
+  });
 });

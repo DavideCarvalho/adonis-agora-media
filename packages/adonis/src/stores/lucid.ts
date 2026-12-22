@@ -48,6 +48,28 @@ export interface LucidMediaStoreOptions {
    * {@link MediaTenancySchemaError} (run `node ace media:publish-migration tenancy`).
    */
   tenantColumn?: boolean;
+  /**
+   * Read-through cache for {@link LucidMediaStore.find}. **On by default in 2.x** (pass `false`
+   * to restore 1.x behavior): a cached record is served for up to `ttlMs` (default 5000 ms) and
+   * writes made through this store instance update or evict the entry immediately. Writes made
+   * by another process or connection are not seen until the entry expires — call
+   * {@link LucidMediaStore.clearCache} after out-of-band changes, or disable the cache when the
+   * store is not the only writer. Cached records are returned as copies.
+   */
+  cache?: boolean | LucidMediaCacheOptions;
+}
+
+/** Tunables for the 2.x `LucidMediaStore.find` read-through cache. */
+export interface LucidMediaCacheOptions {
+  /** Maximum entries kept before the least-recently-used one is evicted. Default 1000. */
+  maxEntries?: number;
+  /** How long a cached record may be served, in milliseconds. Default 5000. */
+  ttlMs?: number;
+}
+
+interface CachedMediaRecord {
+  record: MediaRecord;
+  expiresAt: number;
 }
 
 /** Thrown when tenancy is on and the `media` table has no `tenant_id` column. */
@@ -81,6 +103,15 @@ interface MediaRow {
   tenant_id?: string | null;
 }
 
+/** Shallow-clone a record (and its JSON maps) so cached values cannot be mutated by callers. */
+function cloneRecord(record: MediaRecord): MediaRecord {
+  return {
+    ...record,
+    customProperties: { ...record.customProperties },
+    conversions: { ...record.conversions },
+  };
+}
+
 /**
  * Lucid-backed {@link MediaStore}. Persists media records in a `media` table via `@adonisjs/lucid`'s
  * query builder (Knex), so it works across SQLite / Postgres / MySQL. JSON payloads
@@ -103,6 +134,10 @@ export class LucidMediaStore implements MediaStore {
   private readonly autoCreate: boolean;
   private readonly tenantColumn: boolean;
   private schemaReady: Promise<void> | undefined;
+  private readonly cacheEnabled: boolean;
+  private readonly cacheTtlMs: number;
+  private readonly cacheMaxEntries: number;
+  private readonly findCache = new Map<string, CachedMediaRecord>();
 
   constructor(
     private readonly db: Database,
@@ -112,6 +147,14 @@ export class LucidMediaStore implements MediaStore {
     this.connectionName = options.connectionName;
     this.autoCreate = options.autoCreateSchema !== false;
     this.tenantColumn = options.tenantColumn === true;
+    const cache = options.cache ?? true;
+    this.cacheEnabled = cache !== false;
+    this.cacheTtlMs =
+      typeof cache === 'object' && cache.ttlMs !== undefined ? Math.max(0, cache.ttlMs) : 5000;
+    this.cacheMaxEntries =
+      typeof cache === 'object' && cache.maxEntries !== undefined
+        ? Math.max(1, Math.floor(cache.maxEntries))
+        : 1000;
     this.schema =
       options.schema === undefined
         ? undefined
@@ -189,19 +232,60 @@ export class LucidMediaStore implements MediaStore {
     if (this.tenantColumn) await ensureMediaTenantColumn(client, this.schemaOptions());
   }
 
+  /** Drop every cached record (use after out-of-band writes when the cache is enabled). */
+  clearCache(): void {
+    this.findCache.clear();
+  }
+
+  #cacheGet(id: string): MediaRecord | undefined {
+    if (!this.cacheEnabled) return undefined;
+    const entry = this.findCache.get(id);
+    if (entry === undefined) return undefined;
+    if (entry.expiresAt <= Date.now()) {
+      this.findCache.delete(id);
+      return undefined;
+    }
+    // Refresh LRU position.
+    this.findCache.delete(id);
+    this.findCache.set(id, entry);
+    return cloneRecord(entry.record);
+  }
+
+  #cacheSet(record: MediaRecord): void {
+    if (!this.cacheEnabled) return;
+    this.findCache.delete(record.id);
+    this.findCache.set(record.id, {
+      record: cloneRecord(record),
+      expiresAt: Date.now() + this.cacheTtlMs,
+    });
+    while (this.findCache.size > this.cacheMaxEntries) {
+      const oldest = this.findCache.keys().next().value;
+      if (oldest === undefined) break;
+      this.findCache.delete(oldest);
+    }
+  }
+
   async save(record: MediaRecord): Promise<MediaRecord> {
     await this.ready();
     const row = toRow(record, this.tenantColumn);
     // Single atomic upsert (portable Knex `INSERT ... ON CONFLICT (id) DO UPDATE`) instead of a
     // racy read-then-branch: concurrent saves of the same id can't interleave into a lost write.
     await this.client().table(this.qualified).insert(row).onConflict('id').merge();
+    // Cache the normalized row (what a read would return), not the caller's object: e.g. a
+    // tenantId passed with the tenant column off must not appear on a later find().
+    this.#cacheSet(fromRow(row));
     return { ...record };
   }
 
   async find(id: string): Promise<MediaRecord | null> {
     await this.ready();
+    const cached = this.#cacheGet(id);
+    if (cached !== undefined) return cached;
     const row = (await this.query().where('id', id).first()) as MediaRow | null;
-    return row ? fromRow(row) : null;
+    if (row === null) return null;
+    const record = fromRow(row);
+    this.#cacheSet(record);
+    return cloneRecord(record);
   }
 
   async listByOwner(
@@ -284,6 +368,7 @@ export class LucidMediaStore implements MediaStore {
   async delete(id: string): Promise<void> {
     await this.ready();
     await this.query().where('id', id).delete();
+    this.findCache.delete(id);
   }
 
   async collectionTotals(options: MediaTotalsOptions = {}): Promise<MediaCollectionTotals[]> {
