@@ -648,12 +648,25 @@ export class MediaLibrary {
       const generated: Record<string, MediaConversion> = {};
       try {
         if (eagerPresets.length > 0) {
-          // One read of the original serves every preset, and all of them land in one save.
+          // One read of the original serves every preset, and all of them land in one save. The
+          // presets render concurrently (each is an independent sharp pipeline; libvips already
+          // runs them on its thread pool) and are recorded in configuration order.
           if (!this.imageProcessor) throw new ImageProcessorMissingError();
-          original ??= asBuffer(await target.getBytes(path));
-          for (const preset of eagerPresets) {
-            generated[preset.name] = await this.#renderConversion(saved, preset, original);
+          if (original === undefined) original = asBuffer(await target.getBytes(path));
+          const source = original;
+          const outcomes = await Promise.allSettled(
+            eagerPresets.map(
+              async (preset) =>
+                [preset.name, await this.#renderConversion(saved, preset, source)] as const,
+            ),
+          );
+          for (const outcome of outcomes) {
+            if (outcome.status === 'fulfilled') generated[outcome.value[0]] = outcome.value[1];
           }
+          const failed = outcomes.find(
+            (outcome): outcome is PromiseRejectedResult => outcome.status === 'rejected',
+          );
+          if (failed) throw failed.reason;
           current = await this.#recordConversions(saved, generated);
           for (const preset of eagerPresets) this.#emitConversion(saved.id, preset.name, generated);
         }

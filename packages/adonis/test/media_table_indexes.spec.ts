@@ -70,6 +70,8 @@ describe('media table indexes', () => {
     media_owner_collection_idx: ['owner_type', 'owner_id', 'collection'],
     media_created_idx: ['created_at', 'id'],
     media_collection_created_idx: ['collection', 'created_at', 'id'],
+    media_owner_created_idx: ['owner_type', 'owner_id', 'created_at', 'id'],
+    media_owner_order_idx: ['owner_type', 'owner_id', 'collection', 'order'],
   };
 
   it('createMediaTables (the auto-created schema) indexes the list() keyset', async () => {
@@ -91,6 +93,8 @@ describe('media table indexes', () => {
       'assets_collection_created_idx',
       'assets_created_idx',
       'assets_owner_collection_idx',
+      'assets_owner_created_idx',
+      'assets_owner_order_idx',
     ]);
   });
 
@@ -110,6 +114,20 @@ describe('media table indexes', () => {
     );
     expect(byCollection).toContain('media_collection_created_idx');
     expect(byCollection).not.toContain('TEMP B-TREE');
+
+    const byOwner = await planOf(
+      db,
+      `SELECT * FROM media WHERE owner_type = 'Post' AND owner_id = '1' ORDER BY created_at DESC, id DESC LIMIT 51`,
+    );
+    expect(byOwner).toContain('media_owner_created_idx');
+    expect(byOwner).not.toContain('TEMP B-TREE');
+
+    const ownerOrder = await planOf(
+      db,
+      `SELECT * FROM media WHERE owner_type = 'Post' AND owner_id = '1' AND collection = 'gallery' ORDER BY "order" ASC`,
+    );
+    expect(ownerOrder).toContain('media_owner_order_idx');
+    expect(ownerOrder).not.toContain('TEMP B-TREE');
   });
 });
 

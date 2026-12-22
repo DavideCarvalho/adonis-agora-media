@@ -340,6 +340,21 @@ export async function createMediaTables(
     'created_at',
     'id',
   ]);
+  // Owner-scoped newest-first `list()` pages (`listByOwnerPaged`, the console's owner views): the
+  // unfiltered `created_at` index would otherwise walk the whole table filtering out other owners.
+  await createIndex(db, sql, `${t.media}_owner_created_idx`, t.media, [
+    'owner_type',
+    'owner_id',
+    'created_at',
+    'id',
+  ]);
+  // `listByOwner` ordered by `order` (and `nextOrder`'s `MAX(order)`) within one collection.
+  await createIndex(db, sql, `${t.media}_owner_order_idx`, t.media, [
+    'owner_type',
+    'owner_id',
+    'collection',
+    'order',
+  ]);
 }
 
 /**
