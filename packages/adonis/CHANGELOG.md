@@ -1,5 +1,11 @@
 # @adonis-agora/media
 
+## 1.2.2
+
+### Patch Changes
+
+- [#450](https://github.com/DavideCarvalho/adonis-agora-media/pull/450) [`a897725`](https://github.com/DavideCarvalho/adonis-agora-media/commit/a897725fc2a5047f9b87e7b699ca8d24dd64d17e) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Add owner-scoped composite indexes for list/nextOrder queries and render eager image conversions in parallel during attach.
+
 ## 1.2.1
 
 ### Patch Changes
