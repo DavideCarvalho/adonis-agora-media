@@ -365,12 +365,32 @@ async function runDelivery(db) {
     bytes += result.size ?? 0;
     result.stream.destroy();
   }
+  const deliverySql = sql.count();
+  const deliveryMs = ms(t0);
+  const deliveryCpuMs = elapsed(c0);
+
+  // Hot set: 500 delivers across 10 popular ids, the access pattern a read-through find cache
+  // serves. Warm them first so the baseline's cost is visible per repeated lookup.
+  for (let i = 0; i < 10; i += 1) await library.deliver(rows[i].id, { mode: 'stream' });
+  sql.clear();
+  const hc0 = cpuMs();
+  const ht0 = performance.now();
+  let hotBytes = 0;
+  for (let i = 0; i < ITER; i += 1) {
+    const result = await library.deliver(rows[i % 10].id, { mode: 'stream' });
+    hotBytes += result.size ?? 0;
+    result.stream.destroy();
+  }
   results.delivery = {
-    sql: sql.count(),
-    ms: ms(t0),
-    cpuMs: elapsed(c0),
+    sql: deliverySql,
+    ms: deliveryMs,
+    cpuMs: deliveryCpuMs,
     calls: ITER,
     bytes,
+    hotSql: sql.count(),
+    hotMs: ms(ht0),
+    hotCpuMs: elapsed(hc0),
+    hotBytes,
   };
 }
 
