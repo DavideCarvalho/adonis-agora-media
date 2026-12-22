@@ -300,7 +300,8 @@ await media.library.delete(record.id)
 
 Mechanism: `DashboardService.deleteMediaRecord` deletes the metadata row and nothing else —
 the disk object stays where it is, unlike `media.library.delete` which also removes every
-conversion file.
+conversion file. Like `media.library.delete`, once the row is deleted it publishes
+`agora:media:delete` (`{ id, ownerType, ownerId }`), unless `emitDiagnostics: false`.
 Source: `docs/dashboard/programmatic.mdx` (Actions table).
 
 ### [MEDIUM] Running expensive lookups in an objectInsights resolver
