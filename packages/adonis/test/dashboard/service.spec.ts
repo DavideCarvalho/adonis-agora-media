@@ -807,4 +807,29 @@ describe('DashboardService', () => {
     await allowed.deleteMediaRecord('m1');
     expect(store.delete).toHaveBeenCalledWith('m1');
   });
+
+  it('deleteMediaRecord publishes `delete`, unless it failed or the events are off', async () => {
+    const slot = globalThis as Record<symbol, unknown>;
+    const emit = Symbol.for('@agora/diagnostics:emit');
+    const events: unknown[][] = [];
+    slot[emit] = (...args: unknown[]) => events.push(args);
+    try {
+      const record = mediaRecord();
+      const store = { find: vi.fn(async () => record), delete: vi.fn(async () => {}) };
+      const manager = managerWith({ s3: fakeDisk() }, undefined, store);
+      const options = { diskNames: ['s3'], actions: true };
+      await new DashboardService({ ...manager, emitDiagnostics: false }, options).deleteMediaRecord(
+        'm1',
+      );
+      store.delete.mockRejectedValueOnce(new Error('down'));
+      const service = new DashboardService(manager, options);
+      await expect(service.deleteMediaRecord('m1')).rejects.toThrow('down');
+      expect(events).toEqual([]);
+      await service.deleteMediaRecord('m1');
+      const { id, ownerType, ownerId } = record;
+      expect(events).toEqual([['media', 'delete', { id, ownerType, ownerId }]]);
+    } finally {
+      delete slot[emit];
+    }
+  });
 });

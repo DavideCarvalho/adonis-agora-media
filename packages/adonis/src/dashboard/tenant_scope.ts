@@ -90,6 +90,7 @@ export function scopedManager(
     allTenants(() => resumable.list(ids !== undefined ? { tenantIds: ids } : {}));
   return {
     storage: manager.storage,
+    ...(manager.emitDiagnostics !== undefined ? { emitDiagnostics: manager.emitDiagnostics } : {}),
     hasResumable: manager.hasResumable,
     store:
       scope === undefined

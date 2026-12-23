@@ -169,6 +169,11 @@ export class MediaManager {
   /** {@link controlPlaneLibrary}'s libraries, by partition (`''`: the whole store). */
   readonly #partitionLibraries = new Map<string, MediaLibrary>();
 
+  /** Whether this manager publishes its `agora:media:*` events. */
+  get emitDiagnostics(): boolean {
+    return this.#options.emitDiagnostics ?? true;
+  }
+
   constructor(options: MediaManagerOptions) {
     const { configHooks, ...plainOptions } = options;
     this.#configHooks = configHooks;

@@ -1,4 +1,5 @@
 import type { Readable } from 'node:stream';
+import { publishMedia } from '../diagnostics.js';
 import { uint8View } from '../disk_read.js';
 import { isExtendedDisk } from '../extended_disk.js';
 import type { MediaConversion, MediaRecord } from '../media_record.js';
@@ -59,6 +60,8 @@ function normalizeFolder(prefix: string): string {
 /** The slice of `MediaManager` the dashboard depends on — kept structural so it's trivial to fake in tests. */
 export interface MediaManagerLike {
   readonly storage: { readonly defaultDisk: string; disk(name?: string): Disk };
+  /** `false` when the app turned the `agora:media:*` events off. */
+  readonly emitDiagnostics?: boolean;
   readonly hasResumable: boolean;
   readonly resumable: {
     list(filter?: {
@@ -452,6 +455,14 @@ export class DashboardService {
     const record = await this.manager.store.find(id);
     if (!record) throw new DashboardError(`unknown media record: ${id}`, 404);
     await this.manager.store.delete(id);
+    // As `library.delete` says it: whoever follows deletions must hear of this one too.
+    if (this.manager.emitDiagnostics !== false) {
+      publishMedia('delete', {
+        id: record.id,
+        ownerType: record.ownerType,
+        ownerId: record.ownerId,
+      });
+    }
   }
 
   /** Server-side copy (same disk) or streamed cross-disk copy. Original is kept. */

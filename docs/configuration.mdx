@@ -202,7 +202,7 @@ The library emits lifecycle events on the `agora:media:*` channel through the `@
 | Event | Channel | Payload highlights |
 |-------|---------|--------------------|
 | `attach` | `agora:media:attach` | `id`, `ownerType`, `ownerId`, `collection`, `disk`, `path`, `size`, `mimeType` |
-| `delete` | `agora:media:delete` | `id`, `ownerType`, `ownerId` |
+| `delete` | `agora:media:delete` (also for a record deleted in the console) | `id`, `ownerType`, `ownerId` |
 | `conversion` | `agora:media:conversion` | `id`, `conversion`, `path` |
 | `attachment.create` | `agora:media:attachment.create` | `disk`, `path`, `size`, `mimeType`, `name`, `variants` |
 | `attachment.delete` | `agora:media:attachment.delete` | `disk`, `path`, `variants` |
