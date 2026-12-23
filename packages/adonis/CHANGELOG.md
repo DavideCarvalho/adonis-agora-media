@@ -1,5 +1,11 @@
 # @adonis-agora/media
 
+## 1.2.3
+
+### Patch Changes
+
+- [#452](https://github.com/DavideCarvalho/adonis-agora-media/pull/452) [`b44c373`](https://github.com/DavideCarvalho/adonis-agora-media/commit/b44c3737cdb55c0c73dbe22a35c2fd91af9f0bd9) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Deleting a record in the console publishes `agora:media:delete`, as `library.delete` already did. Without it, whatever follows deletions never heard of these, such as an agent that forgets what it learned from a deleted file.
+
 ## 1.2.2
 
 ### Patch Changes
