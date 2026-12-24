@@ -27,7 +27,7 @@
     "version-packages": "changeset version && pnpm install --lockfile-only && biome check --write ."
   },
   "devDependencies": {
-    "@adonis-agora/authkit-client": "1.1.2",
+    "@adonis-agora/authkit-client": "1.2.0",
     "@adonisjs/assembler": "8.6.2",
     "@adonisjs/auth": "10.1.1",
     "@adonisjs/bouncer": "4.0.1",
