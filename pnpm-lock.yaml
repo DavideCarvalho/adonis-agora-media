@@ -244,7 +244,7 @@ importers:
         version: 1.2.0(b225f1545d9617c56b9b141eb9302665)
       '@adonis-agora/authkit-server':
         specifier: '>=0.60.0 <2.0.0'
-        version: 0.90.2(cb7d86d7d3c713722f9178e473f3dff9)
+        version: 0.90.2(342a53f598637c1ff22595fca9b4c4a0)
       '@adonis-agora/authz':
         specifier: '>=0.16.0 <2.0.0'
         version: 0.20.2(@adonisjs/bouncer@4.0.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))
@@ -253,7 +253,7 @@ importers:
         version: 1.0.1(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))
       '@adonis-agora/telescope':
         specifier: '>=0.4.0 <2.0.0'
-        version: 0.27.1(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1194.0)(hyparquet-writer@0.18.10)(hyparquet@1.35.2)
+        version: 0.27.1(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1194.0)(hyparquet-writer@0.18.12)(hyparquet@1.35.3)
     devDependencies:
       '@adonis-agora/media-dashboard':
         specifier: workspace:*
@@ -388,8 +388,8 @@ importers:
         specifier: 1.35.3
         version: 1.35.3
       hyparquet-writer:
-        specifier: 0.18.10
-        version: 0.18.10
+        specifier: 0.18.12
+        version: 0.18.12
       jsdom:
         specifier: 31.3.0
         version: 31.3.0(@noble/hashes@2.4.0)
@@ -3366,11 +3366,8 @@ packages:
     resolution: {integrity: sha512-eKCa6bwnJhvxj14kZk5NCPc6Hb6BdsU9DZcOnmQKSnO1VKrfV0zCvtttPZUsBvjmNDn8rpcJfpwSYnHBjc95MQ==}
     engines: {node: '>=18.18.0'}
 
-  hyparquet-writer@0.18.10:
-    resolution: {integrity: sha512-tkLPoxjFnENNwdNfrN02emuwl+099j3SVackDJx4oYnR4NTPbUwqJqS9lYnv2/kmA5SFLhYb8oYl5EkujCX5fA==}
-
-  hyparquet@1.35.2:
-    resolution: {integrity: sha512-ujMaGyAjBYrwtncVc51/E28vpKoSiAi2Cy6XT6XGb1Ghm2Dn/AIr/za4NOrLz2zMyudS61r9sPHdIbhqzsNr1A==}
+  hyparquet-writer@0.18.12:
+    resolution: {integrity: sha512-KHEqhDnaxRSuUKFTIBnR8CbR8DsUnw4+1ri+AHqB6adAeyxd6xVAVnlfdrXuZSY1banvN67u0oX8OCZjKVlJtA==}
 
   hyparquet@1.35.3:
     resolution: {integrity: sha512-iBBq9l7g5oVRDO7y9x0/Sst8/hcH3NSNuJ2lsIiDDasi3eRFsKK89pjv6gDjZSShWsHjdH7MW0HjtqvXZyRWRQ==}
@@ -4837,7 +4834,7 @@ snapshots:
 
   '@adonis-agora/authkit-core@1.0.2': {}
 
-  '@adonis-agora/authkit-server@0.90.2(cb7d86d7d3c713722f9178e473f3dff9)':
+  '@adonis-agora/authkit-server@0.90.2(342a53f598637c1ff22595fca9b4c4a0)':
     dependencies:
       '@adonis-agora/authkit-core': 0.10.1
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
@@ -4854,7 +4851,7 @@ snapshots:
       otplib: 13.5.0
       qrcode: 1.5.4
     optionalDependencies:
-      '@adonis-agora/telescope': 0.27.1(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1194.0)(hyparquet-writer@0.18.10)(hyparquet@1.35.2)
+      '@adonis-agora/telescope': 0.27.1(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1194.0)(hyparquet-writer@0.18.12)(hyparquet@1.35.3)
       '@adonisjs/auth': 10.1.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/session@8.4.0(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2)))
       '@adonisjs/drive': 4.0.0(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1194.0)
     transitivePeerDependencies:
@@ -4875,14 +4872,14 @@ snapshots:
     optionalDependencies:
       '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2)
 
-  '@adonis-agora/telescope@0.27.1(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1194.0)(hyparquet-writer@0.18.10)(hyparquet@1.35.2)':
+  '@adonis-agora/telescope@0.27.1(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2))(@aws-sdk/client-s3@3.1194.0)(hyparquet-writer@0.18.12)(hyparquet@1.35.3)':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1)
     optionalDependencies:
       '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@7.0.2))(@vinejs/vine@4.4.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(mysql2@3.24.6(@types/node@26.6.12))(pg@8.23.1)(supports-color@10.2.2)
       '@aws-sdk/client-s3': 3.1194.0
-      hyparquet: 1.35.2
-      hyparquet-writer: 0.18.10
+      hyparquet: 1.35.3
+      hyparquet-writer: 0.18.12
 
   '@adonisjs/ace@14.1.2(youch@4.1.1)':
     dependencies:
@@ -7396,11 +7393,9 @@ snapshots:
 
   human-signals@8.0.1: {}
 
-  hyparquet-writer@0.18.10:
+  hyparquet-writer@0.18.12:
     dependencies:
-      hyparquet: 1.35.2
-
-  hyparquet@1.35.2: {}
+      hyparquet: 1.35.3
 
   hyparquet@1.35.3: {}
 
