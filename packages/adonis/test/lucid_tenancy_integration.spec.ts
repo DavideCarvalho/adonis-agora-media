@@ -9,6 +9,13 @@ import { LucidMediaStore } from '../src/stores/lucid.js';
 import { ensureMediaTenantColumn } from '../src/stores/lucid-schema.js';
 import { runMediaMigration, runMigrationStub, runTenancyMigration } from './lucid_helpers.js';
 
+// mysql2 >= 3.26 asks for `allowPublicKeyRetrieval` to log in without TLS; the server is a local
+// throwaway one.
+const mysqlEnvUrl = process.env.MEDIA_TEST_MYSQL_URL;
+const MYSQL_URL =
+  mysqlEnvUrl &&
+  `${mysqlEnvUrl}${mysqlEnvUrl.includes('?') ? '&' : '?'}allowPublicKeyRetrieval=true`;
+
 /**
  * Tenancy's `tenant_id` column and `media_tenant_owner_idx` on real Postgres and MySQL. On MySQL
  * the four VARCHAR(255) columns exceed InnoDB's 3072-byte key limit under utf8mb4, so the index
@@ -19,7 +26,7 @@ import { runMediaMigration, runMigrationStub, runTenancyMigration } from './luci
  */
 const targets = [
   { name: 'postgres', client: 'pg', url: process.env.MEDIA_TEST_PG_URL },
-  { name: 'mysql', client: 'mysql2', url: process.env.MEDIA_TEST_MYSQL_URL },
+  { name: 'mysql', client: 'mysql2', url: MYSQL_URL },
 ] as const;
 
 const INDEX = 'media_tenant_owner_idx';

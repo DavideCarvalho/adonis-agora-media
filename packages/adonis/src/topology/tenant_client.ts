@@ -11,8 +11,7 @@ import { resolveTenantToken, type TenantToken, type TenantTokenSource } from './
  * error).
  */
 export type ControlPlaneUrlSource =
-  | string
-  | ((() => Promise<string>) & { refresh?: () => Promise<string> });
+  string | ((() => Promise<string>) & { refresh?: () => Promise<string> });
 
 export interface MediaTenantClientOptions {
   url: ControlPlaneUrlSource;

@@ -55,8 +55,7 @@ interface Crumb {
 /** A file or a folder targeted by a copy/move/rename. A file is addressed by its full key; a folder
  *  by its prefix (which carries a trailing slash from listing). */
 type MoveTarget =
-  | { type: 'file'; key: string; name: string }
-  | { type: 'folder'; prefix: string; name: string };
+  { type: 'file'; key: string; name: string } | { type: 'folder'; prefix: string; name: string };
 
 type DialogState =
   | { kind: 'upload' }
