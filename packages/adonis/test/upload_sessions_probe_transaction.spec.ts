@@ -7,6 +7,12 @@ import type { UploadSession } from '../src/resumable_upload.js';
 import { LucidUploadSessionStore } from '../src/upload_sessions/lucid.js';
 import { runUploadSessionsMigration } from './lucid_helpers.js';
 
+// mysql2 >= 3.27 asks for `allowPublicKeyRetrieval` to log in without TLS; the server is a local
+// throwaway one.
+const MYSQL_URL =
+  process.env.MEDIA_TEST_MYSQL_URL &&
+  `${process.env.MEDIA_TEST_MYSQL_URL}?allowPublicKeyRetrieval=true`;
+
 /**
  * The `updated_at` probe runs inside whatever transaction the app is in (Lucid's global test
  * transaction, or a request wrapped in one). On Postgres a failing statement aborts the
@@ -15,7 +21,7 @@ import { runUploadSessionsMigration } from './lucid_helpers.js';
  */
 const TARGETS = [
   { name: 'postgres', client: 'pg', url: process.env.MEDIA_TEST_PG_URL },
-  { name: 'mysql', client: 'mysql2', url: process.env.MEDIA_TEST_MYSQL_URL },
+  { name: 'mysql', client: 'mysql2', url: MYSQL_URL },
 ] as const;
 
 function session(id: string): UploadSession {

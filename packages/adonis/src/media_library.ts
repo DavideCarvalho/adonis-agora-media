@@ -125,8 +125,7 @@ export interface MediaLibraryOptions {
 
 /** What serving one file of a streaming package yields: a manifest's text, or the usual delivery. */
 export type StreamFileResult =
-  | { kind: 'manifest'; content: string; contentType: string; fileName: string }
-  | DeliveryResult;
+  { kind: 'manifest'; content: string; contentType: string; fileName: string } | DeliveryResult;
 
 export interface AttachInput {
   ownerType: string;

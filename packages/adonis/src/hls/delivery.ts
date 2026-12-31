@@ -42,8 +42,7 @@ export interface HlsDeliveryRequest {
  * `stream` to pipe).
  */
 export type HlsDeliveryResult =
-  | { kind: 'playlist'; content: string; contentType: string; fileName: string }
-  | DeliveryResult;
+  { kind: 'playlist'; content: string; contentType: string; fileName: string } | DeliveryResult;
 
 export interface HlsDeliveryHandlerOptions {
   /** The {@link MediaLibrary} records are resolved from — or a `MediaManager`, whose `.library` is used. */

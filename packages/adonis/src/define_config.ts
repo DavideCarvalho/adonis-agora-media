@@ -692,8 +692,7 @@ export type InferTransformers<T extends MediaConfig> = NonNullable<
  * ```
  */
 export type InferConversions<T extends MediaConfig> =
-  | NonNullable<CollectionOf<T>['conversions']>[number]['name']
-  | InferTransformers<T>;
+  NonNullable<CollectionOf<T>['conversions']>[number]['name'] | InferTransformers<T>;
 
 export type {
   DeliveryMode,

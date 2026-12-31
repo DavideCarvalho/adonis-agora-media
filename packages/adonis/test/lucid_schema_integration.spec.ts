@@ -12,6 +12,12 @@ import { createMediaTables, dropMediaTables, rowsOf } from '../src/stores/lucid-
 import { LucidUploadSessionStore } from '../src/upload_sessions/lucid.js';
 import { runMigrationStub } from './lucid_helpers.js';
 
+// mysql2 >= 3.27 asks for `allowPublicKeyRetrieval` to log in without TLS; the server is a local
+// throwaway one.
+const MYSQL_URL =
+  process.env.MEDIA_TEST_MYSQL_URL &&
+  `${process.env.MEDIA_TEST_MYSQL_URL}?allowPublicKeyRetrieval=true`;
+
 /**
  * The `schema` option against real Postgres and MySQL: media's tables live in a schema (a MySQL
  * database) other than the connection's default, and nothing lands in the default one.
@@ -21,7 +27,7 @@ import { runMigrationStub } from './lucid_helpers.js';
  */
 const targets = [
   { name: 'postgres', client: 'pg', url: process.env.MEDIA_TEST_PG_URL },
-  { name: 'mysql', client: 'mysql2', url: process.env.MEDIA_TEST_MYSQL_URL },
+  { name: 'mysql', client: 'mysql2', url: MYSQL_URL },
 ] as const;
 
 const TABLES = ['media', 'media_upload_sessions', 'media_upload_parts'];
